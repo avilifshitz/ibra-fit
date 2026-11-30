@@ -122,7 +122,7 @@
       <div class="conds5"><span>כתפיים/מותן</span><span>שומן</span><span>מסה</span><span>יציבה</span><span>כושר</span></div>
       <div class="eta" id="eta" aria-label="איפה תהיה">
         <p class="eh">איפה תהיה?</p>
-        <div class="ein"><label>משקל <input id="ew" type="number" inputmode="decimal" min="40" max="160" value="75"> ק״ג</label><label>גובה <input id="eh" type="number" inputmode="numeric" min="140" max="210" value="178"> ס״מ</label></div>
+        <div class="ein"><label>משקל <input id="ew" type="number" inputmode="decimal" min="40" max="160" value="75"> ק״ג</label><label>גובה <input id="eh" type="number" inputmode="numeric" min="140" max="210" value="178"> ס״מ</label><label>שומן <input id="ef" type="number" inputmode="decimal" min="5" max="45" value="20"> %</label></div>
         <p class="eo" id="eo" aria-live="polite"></p>
         <p class="ecap">זו רק דוגמה. באפליקציה ההערכה נבנית מהמדידות שלך.</p>
         <p class="ego"><b>הדרך לבֶּן חַיִל מתחילה היום.</b><a class="badge" href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=home-calculator"><img src="/assets/appstore-he.svg" width="162" height="56" alt="הורד ב-App Store"></a><a class="badge play" href="/android" data-ct="home-calculator"><img src="/assets/googleplay-he.png" width="188" height="56" alt="להורדה ב-Google Play"></a></p>
@@ -303,13 +303,13 @@
 html,body{overflow-x:hidden}
 </style>
 <script>
-// ponytail: נוסחה להמחשה בלבד (20% שומן משוער, 0.35 ק״ג מסה רזה בחודש). באפליקציה: מהמדידות.
-(function(){var W=document.getElementById('ew'),H=document.getElementById('eh'),O=document.getElementById('eo');
+// ponytail: נוסחה להמחשה בלבד (0.35 ק״ג מסה רזה בחודש). באפליקציה: מהמדידות.
+(function(){var W=document.getElementById('ew'),H=document.getElementById('eh'),F=document.getElementById('ef'),O=document.getElementById('eo');
 var R=[['בֶּן חַיִל',20],['אִישׁ חַיִל',22],['גִּבּוֹר חַיִל',23.5]];
-function run(){var w=+W.value,h=+H.value/100;if(!(w>=40&&w<=160&&h>=1.4&&h<=2.1)){O.textContent='משקל בין 40 ל-160 ק״ג, גובה בין 140 ל-210 ס״מ.';return}
-var lean=w*0.8,m=0;O.innerHTML=R.map(function(r){m=Math.max(m+2,Math.ceil((r[1]*h*h-lean)/0.35)+2);var d=new Date();d.setMonth(d.getMonth()+m);
+function run(){var w=+W.value,h=+H.value/100,f=+F.value;if(!(w>=40&&w<=160&&h>=1.4&&h<=2.1&&f>=5&&f<=45)){O.textContent='משקל בין 40 ל-160 ק״ג, גובה בין 140 ל-210 ס״מ, שומן בין 5% ל-45%.';return}
+var lean=w*(1-f/100),m=0;O.innerHTML=R.map(function(r){m=Math.max(m+2,Math.ceil((r[1]*h*h-lean)/0.35)+2);var d=new Date();d.setMonth(d.getMonth()+m);
 return '<b>'+r[0]+'</b> בסביבות '+d.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}).join('<br>')}
-W.oninput=H.oninput=run;run()})();
+W.oninput=H.oninput=F.oninput=run;run()})();
 </script>
 <script src="/site.js?v=2611110100" defer></script>
 
