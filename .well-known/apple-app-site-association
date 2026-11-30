@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["6VM5MMAYW7.com.avilifshitz.ibra", "6VM5MMAYW7.com.avilifshitz.ibra.lab"],
+        "components": [{"/": "/join*"}],
+        "appID": "6VM5MMAYW7.com.avilifshitz.ibra",
+        "paths": ["/join*"]
+      },
+      {
+        "appID": "6VM5MMAYW7.com.avilifshitz.ibra.lab",
+        "paths": ["/join*"]
+      }
+    ]
+  }
+}

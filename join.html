@@ -6,36 +6,61 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=2611272000"><title>הצטרפות לצוות · IBRA</title>
 <style>
-.join{text-align:center;padding-top:8vh}
-.join .code{font:900 italic 56px/1 Heebo,system-ui,sans-serif;letter-spacing:2px;margin:28px 0 8px;direction:ltr}
-.join .open{display:block;background:#E8FF3C;color:#0A0A0C;font-weight:900;font-size:19px;padding:18px;border-radius:16px;margin:28px 0 12px;text-decoration:none}
-.join a.dl{display:block;background:none;color:#fff;opacity:.8;padding:10px;font-weight:600;text-decoration:underline;box-shadow:none}
-.join .muted{opacity:.7}
+.join{text-align:center;padding-top:12vh}
+.join .by{opacity:.7;font-size:19px;margin:0 0 10px}
+.join h1{margin:0 0 20px}
+.join .say{opacity:.7;font-size:18px;line-height:1.6;margin:0 0 36px}
+.join .open{display:block;background:#E8FF3C;color:#0A0A0C;font-weight:900;font-size:19px;padding:18px;border-radius:16px;margin:0 0 12px;text-decoration:none}
+.join .hint{opacity:.7;font-size:17px;line-height:1.6;margin:0 0 20px}
+.join a.dl{display:inline-block;background:none;color:#fff;opacity:.8;padding:10px;font-weight:700;font-size:17px;text-decoration:underline;box-shadow:none}
+.join .code{opacity:.5;font-size:14px;margin-top:18px}
+.join .badges{display:flex;gap:12px;justify-content:center;margin:0 0 12px}
+.join [hidden]{display:none}
 </style></head><body><main class="join">
 <div class="lhead"><a class="brand" href="/">IBR<b>A</b></a></div>
-<h1 id="t">הוזמנת לצוות.</h1>
-<p class="muted" id="s">הקוד מהחבר שהזמין אותך:</p>
-<div class="code" id="code">IBR-···</div>
-<a class="open" id="open" href="ibra://join">פתח ב-IBRA ←</a>
-<a class="dl" id="ios" href="https://apps.apple.com/il/app/ibra/id6794155896?ppid=0a202cb7-8df6-4311-9bcd-729fd4cb0541&pt=129169431&ct=share-crew">עוד אין לך IBRA? הורד ל-iPhone</a>
-<a class="dl" id="android" href="/android" data-ct="share-crew">או לאנדרואיד</a>
-<p class="muted" id="h">אחרי ההתקנה פתח את הצוות, הקש על ״יש לי קוד צוות״ והקלד את הקוד.</p>
+<p class="by" id="by">הוזמנת לצוות</p>
+<h1 id="t">הצוות מחכה.</h1>
+<p class="say" id="s">בצוות כל אחד מתאמן בבית, לפי הגוף שהוא רוצה לבנות. כל שבוע רואים מי התקדם.</p>
+<a class="open" id="ios" hidden href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=share-crew">הורד מ-<bdi>App Store</bdi> ←</a>
+<a class="open" id="android" hidden href="/android" data-ct="share-crew">הורד מ-<bdi>Google Play</bdi> ←</a>
+<div id="desk" hidden>
+  <p class="hint" id="dh">פתח את הקישור הזה בטלפון</p>
+  <div class="badges"><a href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=share-crew"><img src="/assets/appstore-he.svg" width="116" height="40" alt="הורד ב-App Store"></a><a href="/android" data-ct="share-crew"><img src="/assets/googleplay-he.png" width="134" height="40" alt="להורדה ב-Google Play"></a></div>
+</div>
+<p class="hint" id="h" hidden></p>
+<a class="dl" id="open" href="ibra://join">כבר מותקן אצלך? פתח ←</a>
+<p class="code" id="code" hidden></p>
 </main>
 <script>
 (function(){
-  var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,7);
+  var q=new URLSearchParams(location.search), $=function(i){return document.getElementById(i)};
+  var c=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,7);
   if(!/^IBR-[A-Z0-9]{3}$/.test(c)) c='';
-  if(c){document.getElementById('code').textContent=c;document.getElementById('open').href='ibra://join?c='+encodeURIComponent(c);}
-  else{document.getElementById('code').textContent='';}
-  if(!/^he\b/i.test(navigator.language||'')){
-    var d=document.documentElement;d.lang='en';d.dir='ltr';document.title='Join a squad · IBRA';
-    document.getElementById('t').textContent='You’re invited to a squad.';
-    document.getElementById('s').textContent='Your friend’s code:';
-    document.getElementById('open').textContent='Open in IBRA →';
-    document.getElementById('ios').textContent='Don’t have IBRA yet? Get it for iPhone';
-    document.getElementById('android').textContent='or Android';
-    document.getElementById('h').textContent='After installing: Squad › “I have a squad code”, and type the code.';
-  }
+  var by=(q.get('by')||'').trim().slice(0,40), n=(q.get('n')||'').trim().slice(0,40);
+  var he=/^he\b/i.test(navigator.language||''), ua=navigator.userAgent;
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
+  var T=he?{by:' מזמין אותך לצוות',none:'הוזמנת לצוות',t:n?n+'.':'הצוות מחכה.',
+      ih:'ההזמנה נשמרת אצלך. אחרי ההתקנה תדביק אותה באפליקציה בהקשה אחת.',ah:'ההזמנה עוברת איתך לאפליקציה. אין מה להקליד.',code:'הקוד: '}
+    :{by:' is inviting you to a squad',none:'You’re invited to a squad',t:n?n+'.':'The squad is waiting.',
+      s:'In a squad everyone trains at home, toward the body they want to build. Every week you see who moved forward.',
+      i:'Get it on the App Store →',a:'Get it on Google Play →',ih:'Your invite is saved. After installing, paste it into the app with one tap.',
+      ah:'Your invite travels with you into the app. Nothing to type.',dh:'Open this link on your phone',open:'Already installed? Open →',code:'Code: '};
+  if(!he){var d=document.documentElement;d.lang='en';d.dir='ltr';document.title='Join a squad · IBRA';
+    $('s').textContent=T.s;$('ios').textContent=T.i;$('android').textContent=T.a;$('dh').textContent=T.dh;$('open').textContent=T.open;}
+  if(by){var b=document.createElement('bdi');b.textContent=by;$('by').textContent=T.by;$('by').prepend(b);}else $('by').textContent=T.none;
+  $('t').textContent=T.t;$('t').dir='auto';
+  var p=[];if(c)p.push('c='+encodeURIComponent(c));if(by)p.push('by='+encodeURIComponent(by));if(n)p.push('n='+encodeURIComponent(n));
+  $('open').href='ibra://join'+(p.length?'?'+p.join('&'):'');
+  if(c){$('code').textContent=T.code+c;$('code').hidden=false;}
+  // ביום ההשקה play-live.sh מחליף את /android בקישור Play עם referrer; כאן הקוד נכנס אליו.
+  document.querySelectorAll('a[href^="https://play.google.com"]').forEach(function(a){
+    if(!c)return;var u=new URL(a.href),r=u.searchParams.get('referrer')||'';
+    u.searchParams.set('referrer',(r?r+'&':'')+'c='+c);a.href=u.toString();});
+  if(ios){var b=$('ios');b.hidden=false;$('h').textContent=T.ih;$('h').hidden=false;
+    b.addEventListener('click',function(e){e.preventDefault();var go=function(){location.href=b.href};
+      try{navigator.clipboard.writeText(location.href).then(go,go)}catch(_){go()}});}
+  else if(and){$('android').hidden=false;$('h').textContent=T.ah;$('h').hidden=false;}
+  else $('desk').hidden=false;
 })();
 </script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fe5b6108d110456cb948bc678babeaf3"}'></script>
 </body></html>
