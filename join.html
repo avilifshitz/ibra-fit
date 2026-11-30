@@ -55,7 +55,7 @@
   // ביום ההשקה play-live.sh מחליף את /android בקישור Play עם referrer; כאן הקוד נכנס אליו.
   document.querySelectorAll('a[href^="https://play.google.com"]').forEach(function(a){
     if(!c)return;var u=new URL(a.href),r=u.searchParams.get('referrer')||'';
-    u.searchParams.set('referrer',(r?r+'&':'')+'c='+c);a.href=u.toString();});
+    u.searchParams.set('referrer',(r?r+'&':'')+'c='+c+(by?'&by='+encodeURIComponent(by):'')+(n?'&n='+encodeURIComponent(n):''));a.href=u.toString();});
   if(ios){var b=$('ios');b.hidden=false;$('h').textContent=T.ih;$('h').hidden=false;
     b.addEventListener('click',function(e){e.preventDefault();var go=function(){location.href=b.href};
       try{navigator.clipboard.writeText(location.href).then(go,go)}catch(_){go()}});}
