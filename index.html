@@ -287,7 +287,7 @@ footer{max-width:1280px;margin:0 auto;padding:28px 32px 40px;color:var(--muted);
 .tilt{position:relative;z-index:2;transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,4deg));transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .dz{position:absolute;z-index:1;width:210%;inset-inline-start:-55%;top:14%;aspect-ratio:92/74;transform-style:preserve-3d;transform:rotateY(var(--dy,24deg)) rotateX(var(--dx,-10deg)) translateZ(-160px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .dz svg{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--i) * -9px))}
-.dz svg:first-child{fill:#E8FF3C;opacity:.9;filter:drop-shadow(0 0 60px rgba(232,255,60,.35))}
+.dz svg:first-child{fill:#E8FF3C;opacity:.9}
 #hero{overflow:hidden}
 /* ===== proof: the body builds ===== */
 #proof{padding:0}
@@ -410,7 +410,7 @@ if(stage&&fine&&!still)addEventListener('pointermove',e=>{const x=e.clientX/inne
 
 /* the body builds: rings sampled from Avi's real silhouette */
 const cv=document.getElementById('body3d');
-if(cv){const ctx=cv.getContext('2d'),img=new Image();img.src=cv.dataset.src;
+if(cv){const ctx=cv.getContext('2d'),img=new Image();const go=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go.disconnect();img.src=cv.dataset.src}},{rootMargin:'800px 0px'});go.observe(cv);
  const pin=document.querySelector('#proof .pin'),wk=document.getElementById('wk'),
   nums=[...document.querySelectorAll('#proof [data-v]')],tS=document.getElementById('tS'),tW=document.getElementById('tW'),
   tagS=document.querySelector('.tag.ts'),tagW=document.querySelector('.tag.tw');
@@ -454,7 +454,7 @@ if(cv){const ctx=cv.getContext('2d'),img=new Image();img.src=cv.dataset.src;
   const e=1-Math.pow(1-t,2);wk.textContent=Math.round(t*7);
   nums.forEach(b=>{const v=+b.dataset.v,d=String(v).includes('.')?1:0;b.textContent=(b.dataset.pre||'')+(v*e).toFixed(d)+(b.dataset.suf||'')});
   tS.textContent='+'+(5.5*e).toFixed(1)+' ס״מ';tW.textContent='−'+(2*e).toFixed(1).replace(/\.0$/,'')+' ס״מ';draw()}
- addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',()=>requestAnimationFrame(frame));
+ let qd=0;const q=()=>{if(qd||!rings.length)return;const r=pin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;qd=1;requestAnimationFrame(()=>{qd=0;frame()})};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
  let x0=null,y0=0;cv.parentNode.addEventListener('pointerdown',e=>{x0=e.clientX;y0=yaw});addEventListener('pointerup',()=>x0=null);
  addEventListener('pointermove',e=>{if(x0===null)return;yaw=y0+(e.clientX-x0)/180;requestAnimationFrame(draw)},{passive:true});
  img.addEventListener('load',frame)}
@@ -474,6 +474,6 @@ if(st&&!still){const f=()=>{const r=st.getBoundingClientRect();st.style.setPrope
 
 </script>
 <script src="/site.js?v=2612021400" defer></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fe5b6108d110456cb948bc678babeaf3"}'></script>
+<script>addEventListener("load",()=>setTimeout(()=>{const b=document.createElement("script");b.src="https://static.cloudflareinsights.com/beacon.min.js";b.dataset.cfBeacon='{"token": "fe5b6108d110456cb948bc678babeaf3"}';document.body.appendChild(b)},2500))</script>
 </body>
 </html>
