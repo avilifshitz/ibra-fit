@@ -30,3 +30,12 @@ body.site.in .text{max-width:1280px;padding:0 32px}
 .in a:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:8px}
 @media(max-width:759px){.hd nav{display:none}.hd .aw-in{padding:0 20px;height:64px}.aw-brand{font-size:24px}body.site.in .text{padding:0 20px}
  .in main>h1{margin-top:56px;font-size:44px}.in article{margin-top:64px}.in td:first-child{font-size:18px}.in table{font-size:15px}}
+/* legal pages: same voice, reading size */
+body.in:not(.site)>main{max-width:720px;padding-bottom:72px}
+body.in:not(.site) main>p{font-size:17px;line-height:1.75;margin-top:14px}
+body.in:not(.site) main>p.updated{font-size:15px;color:var(--muted);margin-top:24px}
+body.in:not(.site) main>h2{font-size:clamp(24px,2.6vw,34px);font-weight:900;font-style:italic;line-height:1.1;margin:64px 0 0;color:#fff}
+body.in:not(.site) main>h2:first-of-type{margin-top:48px}
+body.in:not(.site) main ul{font-size:17px;line-height:1.75;color:var(--ink2)}
+body.in:not(.site) .card{margin-top:20px}
+@media(max-width:759px){body.in:not(.site) main>h1{font-size:40px}}
