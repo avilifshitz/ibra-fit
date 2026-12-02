@@ -1366,3 +1366,30 @@ bdi[dir="ltr"]{white-space:nowrap}
 @media (min-width:721px){html[dir=rtl] #train .trainrow .seeshot{display:none}}
 /* תג Play בלי שוליים פנימיים; תג אפל עם ~2.2% שוליים. מיישרים לגובה הנראה של אפל (53.5 מתוך 56) */
 .badge.play img{transform:scale(.955)}
+
+/* נגישות: "עצור תנועה" מחיל את כללי reduced-motion */
+html.still.js .pair .front,html.still.js .pair .back,html.still.js .step .shot,html.still.js .seeshot .shot{transform:none}
+html.still .poster span,html.still .poster em{opacity:1;transition:none}
+html.still.js .close .splash,html.still.js .close .wordmark,html.still.js .close h2{opacity:1;transform:none;letter-spacing:.02em;animation:none}
+html.still.js .close h2 em{color:var(--lime);animation:none}
+html.still.js .close .splash path{fill:var(--lime)}
+html.still .rot{transition:none}
+html.still{scroll-behavior:auto}
+html.still .scene{height:auto}
+html.still .scene .stage{position:static;height:auto}
+html.still .scene .txts>*{position:static;opacity:1;transform:none;margin-top:16px}
+html.still .scene .track{transform:none}
+html.still .scene .bars{display:none}
+html.still .rcard *{transition:none!important}
+html.still .hs .scr,html.still .hs .vsheet,html.still .hs .ksheet,html.still .hs .vlist{transition:none}
+html.still .hs .tdeck{transition:none}
+html.still .hs .wk{transition:none}
+html.still .scene.coach .hs *{transition:none!important}
+html.still .stepper .track{transition:none}
+html.still #coachshot .cs-m,html.still #coachshot .cs-f{opacity:1;transform:none}
+html.still .vj-sheet{transition:none}
+html.still .wtrack{transform:none}
+html.still .wrow .wtrack{animation:none}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:100;background:var(--lime);color:#0A0A0C;padding:10px 14px;border-radius:8px;font-weight:700}
+.skip:focus{top:8px}
+.still-btn{background:none;border:0;padding:12px 0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline}

@@ -1,8 +1,11 @@
 var EN=document.documentElement.lang==='en';
+// נגישות: תנועה נעצרת לפי הגדרת-המערכת או לפי "עצור תנועה" בפוטר (נשמר במכשיר)
+var STILL=(function(){try{return localStorage.getItem('ibraStill')==='1'}catch(e){return false}})()||matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(STILL)document.documentElement.classList.add('still');
 // ibra.fit — תנועה בלבד. הטקסט נראה גם בלי הקובץ הזה.
 document.documentElement.classList.add('js');
 (function () {
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = STILL;
   // הרגע המתוזמר היחיד: הסיום (כוריאוגרפיית-הספלאש)
   var items = document.querySelectorAll('[data-splash]');
   if ('IntersectionObserver' in window) {
@@ -61,7 +64,7 @@ document.documentElement.classList.add('js');
 
 // סצנות: במה נעוצה, והתקדמות-הגלילה דרך המקטע (0→1) מזיזה את המסכים בתוך המכשיר ומחליפה את הטקסט. רציף והפיך, בלי ספים.
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(STILL)return;
   var scenes=[].slice.call(document.querySelectorAll('[data-scene]'));if(!scenes.length)return;
   var S=scenes.map(function(g){return{g:g,txts:[].slice.call(g.querySelectorAll('.txts > *')),bars:[].slice.call(g.querySelectorAll('.bars i'))}});
   var ticking=false;
@@ -82,7 +85,7 @@ document.documentElement.classList.add('js');
 // הקו מתעקם לצורה החדשה (אינטרפולציה בין 40 הנקודות), המספרים מתגלגלים, השנים זזות.
 // הנתונים: מסכי "לאן ומתי" של האפליקציה לשלוש דרגות-יעד, על נתונים אמיתיים (21.10.2026).
 (function(){var L=[].slice.call(document.querySelectorAll('#rank .ladder li[data-road]'));var ph=document.getElementById('roadphone');if(!L.length||!ph)return;
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduced=STILL;
 var X0=293,X1=7,TOP=26,BOT=130,W=300;
 var el={line:ph.querySelector('.line'),est:ph.querySelector('.est'),fill:ph.querySelector('.fill'),goal:ph.querySelector('.goal'),today:ph.querySelector('.today'),halo:ph.querySelector('.halo'),split:ph.querySelector('.split'),peak:ph.querySelector('.lbl.peak'),dots:ph.querySelector('.dots'),esl:ph.querySelector('.years .esl'),gk:ph.querySelector('[data-gk]'),gy:ph.querySelector('[data-gy]'),door:ph.querySelector('[data-door]'),gw:ph.querySelector('[data-gw]'),gf:ph.querySelector('[data-gf]')};
 function pt(kg,j,lo,hi){return {x:X0-(X0-X1)*j/(kg.length-1),y:TOP+(hi-kg[j])/(hi-lo)*(BOT-TOP)}}
@@ -149,7 +152,7 @@ window.__coachMoment=function(p){var t=function(k,v){c.classList.toggle(k,v)};t(
 window.__steppers={};
 [].forEach.call(document.querySelectorAll('[data-stepper]'),function(st){var cfg=CFG[st.getAttribute('data-stepper')]||CFG.how;
 var tabs=[].slice.call(st.querySelectorAll('.tabs button')),lis=[].slice.call(st.querySelectorAll('.list li')),cur=st.querySelector('.curstep');
-var N=lis.length,DUR=5000,k=-1,t0=0,fl=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=null,on=false;
+var N=lis.length,DUR=5000,k=-1,t0=0,fl=0,auto=!STILL,raf=null,on=false;
 function paint(f){fl=f;var bar=lis[k]&&lis[k].querySelector('.bar'),tb=tabs[k]&&tabs[k].querySelector('.bar');if(bar)bar.style.setProperty('--f',f.toFixed(3));if(tb)tb.style.setProperty('--f',f.toFixed(3));cfg.moment(k,f)}
 function show(i,f){k=(i+N)%N;st.style.setProperty('--k',k);
  tabs.forEach(function(b,j){b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k);b.querySelector('.bar').style.setProperty('--f',0)});
@@ -185,7 +188,7 @@ inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDe
  if(v){var b=document.createElement('button');b.type='button';b.className='chip on';b.textContent=v;box.insertBefore(b,add);gym.classList.remove('on')}
  inp.value='';inp.hidden=true;add.hidden=false;render()});
 inp.addEventListener('blur',function(){if(!inp.value.trim()){inp.hidden=true;add.hidden=false}});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(STILL)return;
 var ch=[].slice.call(g.querySelectorAll('.chip[data-k]'));
 function paint(){raf=0;if(touched)return;var r=g.getBoundingClientRect(),h=innerHeight,p=(h-r.top)/(h*0.6);p=Math.max(0,Math.min(1,p));
 ch.forEach(function(c){c.classList.toggle('on',p>=c.dataset.k*0.17)});sum.classList.toggle('on',p>=0.85)}
@@ -216,7 +219,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))})})();
 
 // "רואה שזה עובד": המסך גולל למטה יחד עם הדף — מהדלתא, דרך "לאן ומתי", עד "מה נמדד".
-(function(){var ph=document.querySelector('.vj-ph'),inn=ph&&ph.querySelector('.vj-in');if(!inn||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var raf=0;
+(function(){var ph=document.querySelector('.vj-ph'),inn=ph&&ph.querySelector('.vj-in');if(!inn||STILL)return;var raf=0;
 function paint(){raf=0;var r=ph.getBoundingClientRect(),h=innerHeight,p=(h*0.75-r.top)/(h*0.9);p=Math.max(0,Math.min(1,p));var max=Math.max(0,inn.scrollHeight-ph.clientHeight+24);inn.style.transform='translateY(-'+(p*max).toFixed(1)+'px)'}
 function on(){if(!raf)raf=requestAnimationFrame(paint)}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);paint()})();
 
@@ -227,4 +230,9 @@ L.forEach(function(li,i){li.addEventListener('click',function(){show(keys[i])});
 [].forEach.call(ph.querySelectorAll('.rk-g'),function(g){g.addEventListener('click',function(){show(g.dataset.r)})})})();
 
 // המאמן ראה, בהירו: הסימון ⇒ הממצא ⇒ השורות בתוכנית, בלולאה
-(function(){var c=document.getElementById('coachshot');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){c&&['m1','f1','m2','f2'].forEach(function(k){c.classList.add(k)});return}var T=[[600,'m1'],[1400,'f1'],[3600,'m2'],[4400,'f2']];function run(){['m1','f1','m2','f2'].forEach(function(k){c.classList.remove(k)});T.forEach(function(t){setTimeout(function(){c.classList.add(t[1])},t[0])});setTimeout(run,9000)}run()})();
+(function(){var c=document.getElementById('coachshot');if(!c||STILL){c&&['m1','f1','m2','f2'].forEach(function(k){c.classList.add(k)});return}var T=[[600,'m1'],[1400,'f1'],[3600,'m2'],[4400,'f2']];function run(){['m1','f1','m2','f2'].forEach(function(k){c.classList.remove(k)});T.forEach(function(t){setTimeout(function(){c.classList.add(t[1])},t[0])});setTimeout(run,9000)}run()})();
+
+// עצור/הפעל תנועה: סרטונים שרצים לבד נעצרים, והכפתור בפוטר מחליף מצב
+(function(){if(STILL)[].forEach.call(document.querySelectorAll('video[autoplay]'),function(v){v.removeAttribute('autoplay');v.pause()});
+[].forEach.call(document.querySelectorAll('[data-still]'),function(b){b.textContent=STILL?(EN?'Play motion':'הפעל תנועה'):(EN?'Stop motion':'עצור תנועה');b.setAttribute('aria-pressed',STILL);
+b.addEventListener('click',function(){try{localStorage.setItem('ibraStill',STILL?'0':'1')}catch(e){}location.reload()})})})();
