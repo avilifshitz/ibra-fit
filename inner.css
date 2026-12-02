@@ -1,0 +1,32 @@
+/* inner pages, in the homepage's language */
+.hd{position:sticky;top:0;z-index:9;background:rgba(10,10,12,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.hd .aw-in{width:100%;max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.aw-brand{font-weight:900;font-style:italic;font-size:28px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.aw-brand b{color:var(--lime)}.aw-brand svg{width:32px;height:26px;fill:var(--lime);filter:drop-shadow(0 0 8px rgba(232,255,60,.35))}
+.hd nav{display:flex;gap:36px;font-size:15px;font-weight:500;height:auto}
+.hd nav a{color:var(--ink2);text-decoration:none;position:relative;transition:color .2s cubic-bezier(.4,0,.2,1)}.hd nav a:hover,.hd nav a.cur{color:#fff}
+.hd nav a.cur:after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;border-radius:1px;background:var(--lime)}
+.aw-dl{background:#fff;color:#0A0A0C!important;font-weight:800;font-size:15px;padding:10px 22px;border-radius:999px;text-decoration:none;transition:transform .15s cubic-bezier(.4,0,.2,1)}.aw-dl:active{transform:scale(.97)}
+body.site.in .text{max-width:1280px;padding:0 32px}
+.in main{max-width:780px}
+.in main>h1{font-size:clamp(46px,6.4vw,96px);font-weight:900;font-style:italic;line-height:.95;letter-spacing:-.02em;margin:96px 0 0;text-wrap:balance}
+.in main>.lede,.in main>p{font-size:20px;line-height:1.6;color:var(--ink2);max-width:640px;margin-top:28px}
+.in main>p b{color:#fff}
+.in article{margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
+.in article h2{font-size:clamp(30px,3.2vw,46px);font-weight:900;font-style:italic;line-height:1.05;margin:0 0 20px}
+.in article h3{font-size:24px;font-weight:900;font-style:italic;margin:40px 0 10px}
+.in article p,.in article li{font-size:18px;line-height:1.7;color:var(--ink2)}
+.in article p{margin-top:14px}.in article ul,.in article ol{margin:14px 22px 0 0}.in article li{margin-top:10px}
+.in table{width:100%;border-collapse:collapse;margin:28px 0 8px;font-size:17px}
+.in th{font-size:14px;font-weight:500;color:var(--muted);text-align:right;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.in td{padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:baseline}
+.in td:first-child{font-weight:900;font-style:italic;font-size:22px;color:#fff;white-space:nowrap;padding-inline-end:24px}
+.in tbody tr:last-child td:first-child{color:var(--lime)}
+.in td:not(:first-child){font-variant-numeric:tabular-nums}
+.in .close{margin-top:120px;padding:96px 0 72px}
+.in .close h2{font-size:clamp(44px,6vw,88px);font-weight:900;font-style:italic;line-height:.98}
+.in .close .badge img{height:60px}
+.in footer{border-top:1px solid var(--line)}
+.in a:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:8px}
+@media(max-width:759px){.hd nav{display:none}.hd .aw-in{padding:0 20px;height:64px}.aw-brand{font-size:24px}body.site.in .text{padding:0 20px}
+ .in main>h1{margin-top:56px;font-size:44px}.in article{margin-top:64px}.in td:first-child{font-size:18px}.in table{font-size:15px}}
