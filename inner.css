@@ -18,7 +18,7 @@ body.site.in .text{max-width:1280px;padding:0 32px}
 .in article p,.in article li{font-size:18px;line-height:1.7;color:var(--ink2)}
 .in article p{margin-top:14px}.in article ul,.in article ol{margin:14px 22px 0 0}.in article li{margin-top:10px}
 .in table{width:100%;border-collapse:collapse;margin:28px 0 8px;font-size:17px}
-.in th{font-size:14px;font-weight:500;color:var(--muted);text-align:right;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.in th{font-size:14px;font-weight:500;color:var(--muted);text-align:start;padding:0 0 12px;border-bottom:1px solid var(--line)}
 .in td{padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:baseline}
 .in td:first-child{font-weight:900;font-style:italic;font-size:22px;color:#fff;white-space:nowrap;padding-inline-end:24px}
 .in tbody tr:last-child td:first-child{color:var(--lime)}
