@@ -10,7 +10,7 @@ a:hover{text-decoration:underline}
 ::selection{background:var(--lime);color:#0A0A0C !important}
 
 /* ---- דפי-המשפט (privacy · terms · support): כפי שהיו ---- */
-main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+body:not(.site)>main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
 .brand{font-weight:900;font-style:italic;letter-spacing:.02em;font-size:20px;color:var(--ink)}
 .brand b{color:var(--lime);font-weight:900}
 .brand:hover{text-decoration:none}
