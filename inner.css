@@ -39,3 +39,4 @@ body.in:not(.site) main>h2:first-of-type{margin-top:48px}
 body.in:not(.site) main ul{font-size:17px;line-height:1.75;color:var(--ink2)}
 body.in:not(.site) .card{margin-top:20px}
 @media(max-width:759px){body.in:not(.site) main>h1{font-size:40px}}
+body.in:not(.site) footer a{text-decoration:underline;text-underline-offset:3px}
