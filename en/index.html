@@ -81,6 +81,7 @@
  <div class="bodyv"><canvas id="body3d" data-src="/assets/sil-front.webp" width="600" height="760" aria-label="Avi’s body in 3D, built from his own silhouette"></canvas>
   <div class="tag ts"><i></i><span>Shoulders</span><b id="tS">+0 in</b></div>
   <div class="tag tw"><i></i><span>Waist</span><b id="tW">−0 in</b></div>
+  <div class="tag tf"><i></i><span>Cut</span><b id="tF">−0% fat</b></div>
   <p class="hint"><span class="gh"></span>Week 0 &nbsp;·&nbsp; drag to rotate</p></div>
 </div></div></section>
 
@@ -446,47 +447,47 @@ const cv=document.getElementById('body3d');
 if(cv){const ctx=cv.getContext('2d'),img=new Image();const go=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go.disconnect();img.src=cv.dataset.src}},{rootMargin:'800px 0px'});go.observe(cv);
  const pin=document.querySelector('#proof .pin'),wk=document.getElementById('wk'),
   nums=[...document.querySelectorAll('#proof [data-v]')],tS=document.getElementById('tS'),tW=document.getElementById('tW'),
-  tagS=document.querySelector('.tag.ts'),tagW=document.querySelector('.tag.tw');
- let rings=[],W=450,H=600,top=0,bot=H,shY=0,waY=0,drag=0,yaw=0,t=still?1:0;
+  tagS=document.querySelector('.tag.ts'),tagW=document.querySelector('.tag.tw'),tagF=document.querySelector('.tag.tf'),tF=document.getElementById('tF');
+ let rings=[],W=450,H=600,top=0,bot=H,shY=0,waY=0,hiY=0,drag=0,yaw=0,t=still?1:0;
  img.onload=()=>{const o=document.createElement('canvas');o.width=W=img.naturalWidth;o.height=H=img.naturalHeight;const c=o.getContext('2d');c.drawImage(img,0,0);
   const d=c.getImageData(0,0,W,H).data,on=(x,y)=>{const i=(y*W+x)*4;return d[i]+d[i+1]+d[i+2]>3*42};
   let rows=[];for(let y=0;y<H;y+=9){let segs=[],a=-1;for(let x=0;x<W;x++){const v=on(x,y);if(v&&a<0)a=x;if(!v&&a>=0){if(x-a>3)segs.push([a,x-1]);a=-1}}if(a>=0)segs.push([a,W-1]);if(segs.length)rows.push([y,segs])}
   top=rows[0][0];bot=rows[rows.length-1][0];const fh=bot-top;
   // fixed anatomical fractions of the figure (head-top to feet): shoulders .2, waist .58
-  const near=f=>rows.reduce((m,[y])=>Math.abs(y-(top+fh*f))<Math.abs(m-(top+fh*f))?y:m,top);shY=near(.265);waY=near(.58);
+  const near=f=>rows.reduce((m,[y])=>Math.abs(y-(top+fh*f))<Math.abs(m-(top+fh*f))?y:m,top);shY=near(.265);waY=near(.58);hiY=near(.68);
   rings=rows.flatMap(([y,s])=>{const wmax=Math.max(...s.map(([a,b])=>b-a));return s.map(([a,b])=>({y,c:(a+b)/2,h:(b-a)/2,torso:b-a===wmax}))});draw()};
- // honest growth: +5.5cm on ~120cm shoulders = +4.6%, −4cm on ~85cm waist = −4.7%
- const scaleAt=(y,tt=t,torso=true)=>{const sh=Math.exp(-(((y-shY)/(H*.07))**2))*.046,wa=torso?Math.exp(-(((y-waY)/(H*.06))**2))*-.047:0;return 1+tt*(sh+wa)};
+ // honest growth: +5.5cm on ~120cm shoulders = +4.6%, −4cm on ~85cm waist = −4.7% (cut −2.7% + waist −2%)
+ const scaleAt=(y,tt=t,torso=true)=>{const cut=-.027*Math.min(1,Math.max(0,(y-shY)/(H*.08))),sh=Math.exp(-(((y-shY)/(H*.07))**2))*.046,wa=torso?Math.exp(-(((y-waY)/(H*.06))**2))*-.02:0;return 1+tt*(sh+wa+cut)};
  function draw(){if(!rings.length)return;const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
   const Wc=cv.width,Hc=cv.height,sc=Math.min(Wc/(W*.9),Hc/((bot-top)*1.08)),cx=Wc/2,cy=Hc/2,mid=(top+bot)/2;
   ctx.clearRect(0,0,Wc,Hc);const ang=Math.max(-.7,Math.min(.7,yaw+(still?-.12:-.6+t*.48))),ca=Math.cos(ang),sa=Math.sin(ang);
   const paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()];// back,front,backLime,frontLime
-  let sY=0,wY=0;
+  let sY=0,wY=0,hY=0;
   for(const g of rings){const s=scaleAt(g.y,t,g.torso),lime=Math.abs(g.y-shY)<H*.045&&t>.02,n=Math.max(10,Math.round(g.h/2.2));let prev=null;
    for(let k=0;k<=n;k++){const th=k/n*Math.PI*2,X=(g.c-W/2+g.h*Math.cos(th))*s,Z=g.h*.62*Math.sin(th)*s,x2=X*ca-Z*sa,z2=X*sa+Z*ca,f=1400/(1400-z2*sc),
      px=cx+x2*sc*f,py=cy+(g.y-mid)*sc*f,cur=[px,py,z2>=0];
     if(prev){const p=paths[(lime?2:0)+(cur[2]&&prev[2]?1:0)];p.moveTo(prev[0],prev[1]);p.lineTo(px,py)}prev=cur}
-   if(g.y===shY)sY=cy+(g.y-mid)*sc;if(g.y===waY)wY=cy+(g.y-mid)*sc}
+   if(g.y===shY)sY=cy+(g.y-mid)*sc;if(g.y===waY)wY=cy+(g.y-mid)*sc;if(g.y===hiY)hY=cy+(g.y-mid)*sc}
   ctx.lineWidth=1.25*dpr;
   ctx.strokeStyle='rgba(167,173,182,.10)';ctx.stroke(paths[0]);ctx.strokeStyle='rgba(232,255,60,.14)';ctx.stroke(paths[2]);
-  ctx.strokeStyle='rgba(220,222,228,.62)';ctx.stroke(paths[1]);ctx.strokeStyle=`rgba(232,255,60,${.35+.6*t})`;ctx.stroke(paths[3]);
+  ctx.strokeStyle=`rgba(220,222,228,${.55+.3*t})`;ctx.stroke(paths[1]);ctx.strokeStyle=`rgba(232,255,60,${.35+.6*t})`;ctx.stroke(paths[3]);
   // week 0 as a dashed ghost edge, week now as the body: the gap is the real change
   if(t>.03){const P=(xi,y,s)=>{const X=(xi-W/2)*s,x2=X*ca,z2=X*sa,f=1400/(1400-z2*sc);return[cx+x2*sc*f,cy+(y-mid)*sc*f]};
    const rowsE={};for(const g of rings){const e=rowsE[g.y]||(rowsE[g.y]=[1e9,-1e9]);e[0]=Math.min(e[0],g.c-g.h);e[1]=Math.max(e[1],g.c+g.h)}
    const ys=Object.keys(rowsE).map(Number).sort((a,b)=>a-b);ctx.save();ctx.setLineDash([3*dpr,4*dpr]);ctx.lineWidth=1*dpr;ctx.strokeStyle=`rgba(255,255,255,${.5*Math.min(1,t*4)})`;
    for(const side of[0,1]){ctx.beginPath();ys.forEach((y,i)=>{const[px,py]=P(rowsE[y][side],y,1);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke()}
-   ctx.restore();for(const yy of[shY,waY]){const tg=yy===waY&&rings.find(g=>g.y===waY&&g.torso),e=tg?[tg.c-tg.h,tg.c+tg.h]:rowsE[yy];if(!e)continue;const T=10*dpr;ctx.lineCap='butt';
+   ctx.restore();for(const yy of[shY,waY,hiY]){const tg=yy!==shY&&rings.find(g=>g.y===yy&&g.torso),e=tg?[tg.c-tg.h,tg.c+tg.h]:rowsE[yy];if(!e)continue;const T=10*dpr;ctx.lineCap='butt';
     for(const side of[0,1]){const a=P(e[side],yy,1),b=P(e[side],yy,scaleAt(yy)),out=side?1:-1;
      // tape from the body edge outward, a grey tick at week 0 and a lime tick now
      ctx.lineWidth=1*dpr;ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]+out*26*dpr,b[1]);ctx.stroke();
      ctx.lineWidth=2*dpr;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(a[0],a[1]-T);ctx.lineTo(a[0],a[1]+T);ctx.stroke();
      ctx.strokeStyle='#E8FF3C';ctx.beginPath();ctx.moveTo(b[0],b[1]-T);ctx.lineTo(b[0],b[1]+T);ctx.stroke()}}}
-  if(tagS){tagS.style.top=sY/dpr+'px';tagW.style.top=wY/dpr+'px'}}
+  if(tagS){tagS.style.top=sY/dpr+'px';tagW.style.top=wY/dpr+'px'}if(tagF)tagF.style.top=hY/dpr+'px'}
  function frame(){if(!pin)return;const r=pin.getBoundingClientRect(),span=r.height-innerHeight;t=still?1:Math.min(1,Math.max(0,-r.top/(span*.85)));
   const e=1-Math.pow(1-t,2);wk.textContent=Math.round(t*7);
   nums.forEach(b=>{const v=+b.dataset.v,d=String(v).includes('.')?1:0;b.textContent=(b.dataset.pre||'')+(v*e).toFixed(d)+(b.dataset.suf||'')});
-  tS.textContent='+'+(2.2*e).toFixed(1)+' in';tW.textContent='−'+(1.6*e).toFixed(1)+' in';draw()}
+  tS.textContent='+'+(2.2*e).toFixed(1)+' in';tW.textContent='−'+(1.6*e).toFixed(1)+' in';if(tF)tF.textContent='−'+Math.round(3*e)+'% fat';draw()}
  let qd=0;const q=()=>{if(qd||!rings.length)return;const r=pin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;qd=1;requestAnimationFrame(()=>{qd=0;frame()})};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
  let x0=null,y0=0;cv.parentNode.addEventListener('pointerdown',e=>{x0=e.clientX;y0=yaw});addEventListener('pointerup',()=>x0=null);
  addEventListener('pointermove',e=>{if(x0===null)return;yaw=y0+(e.clientX-x0)/180;requestAnimationFrame(draw)},{passive:true});
