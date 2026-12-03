@@ -388,6 +388,7 @@ html.still .stair{--p:1}html.still .tilt,html.still .dz{transition:none}
 html[dir=ltr] .aw-n b{text-align:left}html[dir=ltr] .st{text-align:left}
 html[dir=ltr] .mpath ol:before{background:linear-gradient(to right,#3a3a40,#3A4016)}
 html[dir=ltr] .aw-axis:before{background:linear-gradient(to right,var(--line),#3a3a40,var(--line))}
+html[dir=ltr] .dz{transform:rotateY(var(--dy,-24deg)) rotateX(var(--dx,-10deg)) translateZ(-160px)}html[dir=ltr] .tilt{transform:rotateY(var(--ry,8deg)) rotateX(var(--rx,4deg))}
 </style>
 <script>
 
@@ -410,8 +411,8 @@ const fine=matchMedia('(pointer:fine)').matches;
 /* hero: phone + delta follow the pointer */
 const stage=document.getElementById('stage');
 if(stage&&fine&&!still)addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
- stage.style.setProperty('--ry',(-8-x*14)+'deg');stage.style.setProperty('--rx',(4+y*8)+'deg');
- stage.style.setProperty('--dy',(24-x*30)+'deg');stage.style.setProperty('--dx',(-10+y*14)+'deg')},{passive:true});
+ stage.style.setProperty('--ry',(8-x*14)+'deg');stage.style.setProperty('--rx',(4+y*8)+'deg');
+ stage.style.setProperty('--dy',(-24-x*30)+'deg');stage.style.setProperty('--dx',(-10+y*14)+'deg')},{passive:true});
 
 /* the body builds: rings sampled from Avi's real silhouette */
 const cv=document.getElementById('body3d');
