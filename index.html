@@ -74,7 +74,7 @@
    <div class="aw-n"><b data-v="1" data-pre="+">0</b><span>ס״מ בזרוע</span></div>
    <div class="aw-n"><b data-v="3" data-pre="−" data-suf="%">0%</b><span>באחוז השומן</span></div>
    <div class="aw-n"><b data-v="84" data-pre="+" data-suf="%">0%</b><span>בכוח בסקוואט</span></div>
-   <div class="aw-n"><b data-v="4" data-pre="−">0</b><span>ק״ג במשקל</span></div>
+   <div class="aw-n"><b data-v="4.3" data-pre="−">0</b><span>ק״ג במשקל</span></div>
   </div>
   <p class="who">המייסד של IBRA. נמדד בסרט ובמשקל, פעם בשבוע.</p>
  </div>
@@ -448,16 +448,16 @@ if(cv){const ctx=cv.getContext('2d'),img=new Image();const go=new IntersectionOb
   top=rows[0][0];bot=rows[rows.length-1][0];const fh=bot-top;
   // fixed anatomical fractions of the figure (head-top to feet): shoulders .2, waist .58
   const near=f=>rows.reduce((m,[y])=>Math.abs(y-(top+fh*f))<Math.abs(m-(top+fh*f))?y:m,top);shY=near(.265);waY=near(.58);
-  rings=rows.flatMap(([y,s])=>s.map(([a,b])=>({y,c:(a+b)/2,h:(b-a)/2})));draw()};
+  rings=rows.flatMap(([y,s])=>{const wmax=Math.max(...s.map(([a,b])=>b-a));return s.map(([a,b])=>({y,c:(a+b)/2,h:(b-a)/2,torso:b-a===wmax}))});draw()};
  // honest growth: +5.5cm on ~120cm shoulders = +4.6%, −4cm on ~85cm waist = −4.7%
- const scaleAt=(y,tt=t)=>{const sh=Math.exp(-(((y-shY)/(H*.07))**2))*.046,wa=Math.exp(-(((y-waY)/(H*.06))**2))*-.047;return 1+tt*(sh+wa)};
+ const scaleAt=(y,tt=t,torso=true)=>{const sh=Math.exp(-(((y-shY)/(H*.07))**2))*.046,wa=torso?Math.exp(-(((y-waY)/(H*.06))**2))*-.047:0;return 1+tt*(sh+wa)};
  function draw(){if(!rings.length)return;const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
   const Wc=cv.width,Hc=cv.height,sc=Math.min(Wc/(W*.9),Hc/((bot-top)*1.08)),cx=Wc/2,cy=Hc/2,mid=(top+bot)/2;
   ctx.clearRect(0,0,Wc,Hc);const ang=Math.max(-.7,Math.min(.7,yaw+(still?-.12:-.6+t*.48))),ca=Math.cos(ang),sa=Math.sin(ang);
   const paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()];// back,front,backLime,frontLime
   let sY=0,wY=0;
-  for(const g of rings){const s=scaleAt(g.y),lime=Math.abs(g.y-shY)<H*.045&&t>.02,n=Math.max(10,Math.round(g.h/2.2));let prev=null;
+  for(const g of rings){const s=scaleAt(g.y,t,g.torso),lime=Math.abs(g.y-shY)<H*.045&&t>.02,n=Math.max(10,Math.round(g.h/2.2));let prev=null;
    for(let k=0;k<=n;k++){const th=k/n*Math.PI*2,X=(g.c-W/2+g.h*Math.cos(th))*s,Z=g.h*.62*Math.sin(th)*s,x2=X*ca-Z*sa,z2=X*sa+Z*ca,f=1400/(1400-z2*sc),
      px=cx+x2*sc*f,py=cy+(g.y-mid)*sc*f,cur=[px,py,z2>=0];
     if(prev){const p=paths[(lime?2:0)+(cur[2]&&prev[2]?1:0)];p.moveTo(prev[0],prev[1]);p.lineTo(px,py)}prev=cur}
@@ -470,8 +470,8 @@ if(cv){const ctx=cv.getContext('2d'),img=new Image();const go=new IntersectionOb
    const rowsE={};for(const g of rings){const e=rowsE[g.y]||(rowsE[g.y]=[1e9,-1e9]);e[0]=Math.min(e[0],g.c-g.h);e[1]=Math.max(e[1],g.c+g.h)}
    const ys=Object.keys(rowsE).map(Number).sort((a,b)=>a-b);ctx.save();ctx.setLineDash([3*dpr,4*dpr]);ctx.lineWidth=1*dpr;ctx.strokeStyle=`rgba(255,255,255,${.5*Math.min(1,t*4)})`;
    for(const side of[0,1]){ctx.beginPath();ys.forEach((y,i)=>{const[px,py]=P(rowsE[y][side],y,1);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke()}
-   ctx.restore();const e=rowsE[shY];if(e){const T=10*dpr;ctx.lineCap='butt';
-    for(const side of[0,1]){const a=P(e[side],shY,1),b=P(e[side],shY,scaleAt(shY)),out=side?1:-1;
+   ctx.restore();for(const yy of[shY,waY]){const tg=yy===waY&&rings.find(g=>g.y===waY&&g.torso),e=tg?[tg.c-tg.h,tg.c+tg.h]:rowsE[yy];if(!e)continue;const T=10*dpr;ctx.lineCap='butt';
+    for(const side of[0,1]){const a=P(e[side],yy,1),b=P(e[side],yy,scaleAt(yy)),out=side?1:-1;
      // tape from the body edge outward, a grey tick at week 0 and a lime tick now
      ctx.lineWidth=1*dpr;ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]+out*26*dpr,b[1]);ctx.stroke();
      ctx.lineWidth=2*dpr;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(a[0],a[1]-T);ctx.lineTo(a[0],a[1]+T);ctx.stroke();
