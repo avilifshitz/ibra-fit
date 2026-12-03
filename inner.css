@@ -43,3 +43,4 @@ body.in:not(.site) footer a{text-decoration:underline;text-underline-offset:3px}
 body.in:not(.site) main>p a{text-decoration:underline;text-underline-offset:3px}
 
 html[lang=he] .in main>h1{letter-spacing:.01em}
+@media(max-width:600px){.in td:first-child{white-space:normal;font-size:16px;padding-inline-end:10px}.in table{font-size:13px}.in th{font-size:12px}.in td{padding:14px 0}.in td+td,.in th+th{padding-inline-start:8px}}
