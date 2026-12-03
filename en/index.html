@@ -333,7 +333,8 @@ footer{max-width:1280px;margin:0 auto;padding:28px 32px 40px;color:var(--muted);
  #proof .pin{height:300vh}
  #proof .pin>.aw-in{top:64px;height:calc(100svh - 64px);grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;align-content:start;padding-top:20px}
  #proof .big{font-size:28px}#proof .sub{display:none}
- #proof .pt .nums,#proof .who{display:none}.wk{margin-top:8px}.wk b{font-size:32px}
+ #proof .who{display:none}#proof .pt .nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;row-gap:10px}#proof .aw-n{padding-top:8px;padding-inline-start:10px}#proof .aw-n:nth-child(2n+1){border-inline-start:1px solid var(--line);padding-inline-start:10px}#proof .aw-n:nth-child(3n+1){border:0;padding-inline-start:0}#proof .aw-n b{font-size:24px}#proof .aw-n span{font-size:11px;line-height:1.3}
+ .tag{gap:6px;font-size:11px}.tag b{font-size:15px}.tag i{width:10px}.wk{margin-top:8px}.wk b{font-size:32px}
  .bodyv{height:100%;min-height:0}
  .aw-st .aw-k{font-size:64px}
  .stair{column-gap:8px}.st .nm{font-size:20px}.st p{display:none}.st svg{height:44px}
@@ -407,6 +408,8 @@ html[dir=ltr] .ring svg{transform:rotate(-90deg)}
 #stuck .pay{margin:64px 0 0;text-align:center;font-size:clamp(26px,3vw,44px);font-weight:900;font-style:italic;line-height:1.1}
 #stuck .pay em{font-style:inherit;color:var(--lime)}
 @media (max-width:760px){.tr{gap:28px}.ring{width:42vw}.ring .c span{font-size:12px}.tc .leg{font-size:12px;gap:6px 10px}.tc h3{font-size:13px}}
+
+#stuck .pay{text-wrap:balance}
 
 /* LTR */
 html[dir=ltr] .aw-n b{text-align:left}html[dir=ltr] .st{text-align:left}
