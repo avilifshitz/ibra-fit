@@ -48,7 +48,7 @@ if(cv){const ctx=cv.getContext('2d'),img=new Image();const go=new IntersectionOb
   const tor=rings.filter(g=>g.torso&&g.y>shY&&g.y<waY),ax=tor.reduce((a,g)=>a+g.c,0)/(tor.length||1);
   const wr=rings.find(g=>g.y===waY&&g.torso),dep=wr?wr.h:W*.12;
   // honest, row by row: shoulders +4.6%, waist −4.7%, hips −2.5%. Nothing below the waist grows.
-  const g2=(y,c,s)=>Math.exp(-(((y-c)/(H*s))**2)),S=y=>1+t*(.046*g2(y,shY,.055)-.047*g2(y,waY,.05)-.025*g2(y,hiY,.06));
+  const g2=(y,c,s)=>Math.exp(-(((y-c)/(H*s))**2)),S=y=>{const ch=shY+H*.08,k=y<shY?.18*g2(y,shY,.06):y<ch?.18:y<waY?.18-.34*(y-ch)/(waY-ch):y<hiY?-.16+.04*(y-waY)/(hiY-waY):-.12+.06*Math.min(1,(y-hiY)/(H*.15));return 1+t*k};
   ctx.clearRect(0,0,Wc,Hc);const ang=Math.max(-.7,Math.min(.7,yaw-.3)),ca=Math.cos(ang),sa=Math.sin(ang);
   if(t>.02){const gl=ctx.createRadialGradient(cx,cy+(shY-mid)*sc,0,cx,cy+(shY-mid)*sc,W*.4*sc);gl.addColorStop(0,`rgba(232,255,60,${.14*t})`);gl.addColorStop(1,'rgba(232,255,60,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,Wc,Hc)}
   // 4 light levels × (steel, lime) for the front, one faint path for the back
@@ -143,7 +143,7 @@ const still=document.documentElement.classList.contains('still')||matchMedia('(p
 try{sessionStorage.setItem('ibraIntro','1')}catch(e){}
 const it=document.getElementById('intro');if(it)setTimeout(()=>it.remove(),1200);
 /* the thread */
-const ch=[['one',EN?'One place':'במקום אחד'],['how',EN?'Updates':'מתעדכן'],['life',EN?'Keep going':'ממשיכים'],['proof',EN?'The body':'הגוף'],['rank',EN?'Ranks':'הדרגות'],['crew',EN?'Squad':'הצוות']].map(([id,t])=>[document.getElementById(id),t]).filter(c=>c[0]);
+const ch=[['one',EN?'All in one place':'הכל במקום אחד'],['how',EN?'Updates every week':'מתעדכן כל שבוע'],['life',EN?'Missed? Keep going':'פספסת? ממשיכים'],['proof',EN?'The result':'התוצאה'],['rank',EN?'Three ranks':'שלוש דרגות'],['crew',EN?'With friends':'עם החברים']].map(([id,t])=>[document.getElementById(id),t]).filter(c=>c[0]);
 const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');
 rail.innerHTML='<div class="fill"></div>'+ch.map((c,i)=>`<i style="top:${i/(ch.length-1)*100}%"></i><b style="top:${i/(ch.length-1)*100}%">${c[1]}</b>`).join('')+'<svg viewBox="14 26 92 74"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg>';
 const tl=document.createElement('div');tl.className='topline';tl.setAttribute('aria-hidden','true');tl.innerHTML='<i></i>';
