@@ -564,5 +564,23 @@ html.still [data-fill],html.still .gib em{--f:1}@media (prefers-reduced-motion:r
  .art{position:static;margin-top:6px;font-size:12px}
 }
 </style>
+<style>
+/* the season as one step line */
+#life .lf{display:block;gap:0;padding-top:0}
+.lf svg{display:block;overflow:visible}
+.lf .ax{stroke:#232328;stroke-width:1}
+.lf .sg{fill:none;stroke:#DCDCE0;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.2,.7,.2,1),stroke .3s}
+.lf .sg.in{stroke-dashoffset:0}.lf .sg.head{stroke:#E8FF3C}
+.lf .sg.fell,.lf .sg.off,.lf .sg.next{stroke:#6a6a72;stroke-width:2;stroke-dasharray:.03 .025;stroke-dashoffset:0;opacity:0;transition:opacity .4s}
+.lf .sg.next{stroke:#3a3a42}.lf .sg.fell.in,.lf .sg.off.in,.lf .sg.next.in{opacity:1}
+.lf .dt{fill:#DCDCE0;opacity:0;transition:opacity .3s}.lf .dt.in{opacity:1}
+.lf .dt.head{fill:#E8FF3C;r:7px;filter:drop-shadow(0 0 8px rgba(232,255,60,.7))}
+.lf text{font-family:Heebo,sans-serif;text-anchor:middle}
+.lf .tg{font-size:15px;font-weight:800;fill:#fff;opacity:0;transition:opacity .3s}.lf .tg.in{opacity:1}.lf .tg.m,.lf .tg.q{fill:#9A9AA2;font-weight:700}.lf .tg.q{fill:#cfcfd4}
+.lf .wn{font-size:13px;font-weight:700;fill:#9A9AA2}.lf .yl{font-size:13px;font-weight:700;fill:#9A9AA2;text-anchor:start}.lf .tg{paint-order:stroke;stroke:#0A0A0C;stroke-width:6px;stroke-linejoin:round}
+.lf .sg.fell,.lf .sg.off{stroke:#9A9AA2;stroke-width:2.5;stroke-dasharray:.045 .03}
+html.still .lf .sg,html.still .lf .dt,html.still .lf .tg{transition:none}
+@media (max-width:820px){.lf .tg.m,.lf .wl{display:none}.lf .wn{font-size:12px}.lf .tg{font-size:13px}#life .lf{height:36vh}}
+</style>
 </body>
 </html>

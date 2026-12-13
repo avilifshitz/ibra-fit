@@ -120,18 +120,30 @@ if(one){const sds=[...one.querySelectorAll('.sd')],nds=[...one.querySelectorAll(
  addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',f);f()}
 /* the season: a plan that keeps going */
 const lf=document.getElementById('lf');
-if(lf){const L=w=>34+w*5.2,W=[];
- [1,2,3].forEach(w=>W.push({n:w,h:L(w)}));
- W.push({n:4,h:L(4),c:'fell',tg:(EN?'Sick':'חולה'),k:'fell'});
- [4,5,6,7].forEach((w,i)=>W.push({n:w,h:L(w),k:i?'go':'fell',tg:i?'':(EN?'Again':'שוב'),m:1}));
- W.push({n:'',h:0,c:'off',tg:(EN?'Vacation':'חופשה'),k:'off'},{n:'',h:0,c:'off',k:'off'});
- [[8,.85],[9,.9],[10,.95]].forEach(([w,r])=>W.push({n:w,h:L(7)*r,tg:Math.round(r*100)+'%',m:1,k:'ramp'}));
- W.push({n:11,h:L(7),k:'ramp'},{n:12,h:L(8),k:'end'});[0,1,2].forEach(i=>W.push({n:'',h:L(8)-6+i*2,c:'next',tg:i?'':'Lean Bulk',m:1,k:'end'}));
- lf.innerHTML=W.map(w=>`<div class="wk2 ${w.c||''}" style="--h:${w.h.toFixed(1)}%"><svg class="bar" viewBox="14 26 92 74" preserveAspectRatio="none" aria-hidden="true"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg>${w.tg?`<span class="tg${w.m?' m':''}">${w.tg}</span>`:''}<span class="n">${w.n===''?'':typeof w.n==='number'?(EN?'<small>Week </small>':'<small>שבוע </small>')+w.n:w.n}</span></div>`).join('');
- const bs=[...lf.children],caps=[...document.querySelectorAll('.lf-cap span')],life=document.getElementById('life');
- const f=()=>{const p=still?1:prog(life),n=Math.round(seg(p,.04,.9)*W.length);
-  let hi=-1;for(let i=0;i<n;i++)if(!W[i].c)hi=i;bs.forEach((b,i)=>{b.classList.toggle('in',i<n);b.classList.toggle('head',i===hi)});
-  const k=n?W[n-1].k||'go':'go';caps.forEach(c=>c.classList.toggle('on',c.dataset.k===k))};
+ if(lf){const L=w=>34+w*5.2,W=[];
+  // the weights over the cut as one step line: a missed week stays flat, vacation waits, the return dips and climbs back
+  [1,2,3].forEach(w=>W.push({n:w,h:L(w)}));
+  W.push({n:4,h:L(3),c:'fell',tg:EN?'Sick':'חולה',k:'fell'});
+  [4,5,6,7].forEach((w,i)=>W.push({n:w,h:L(w),k:i?'go':'fell',tg:i?'':(EN?'Again':'שוב'),m:1}));
+  W.push({n:'',h:L(7),c:'off',tg:EN?'Vacation':'חופשה',k:'off'},{n:'',h:L(7),c:'off',k:'off'});
+  [[8,.85],[9,.9],[10,.95]].forEach(([w,r])=>W.push({n:w,h:L(7)*r,tg:Math.round(r*100)+'%',m:1,k:'ramp'}));
+  W.push({n:11,h:L(7),k:'ramp'},{n:12,h:L(8),k:'end'});[0,1,2].forEach(i=>W.push({n:'',h:L(8)+2+i*3,c:'next',tg:i?'':'Lean Bulk',m:1,k:'end'}));
+  const life=document.getElementById('life'),caps=[...document.querySelectorAll('.lf-cap span')],rtl=getComputedStyle(lf).direction==='rtl';
+  const lo=Math.min(...W.map(w=>w.h)),hi=Math.max(...W.map(w=>w.h));
+  const build=()=>{const w=lf.clientWidth,h=lf.clientHeight,top=34,bot=30,n=W.length,sw=w/n;
+   const X=i=>rtl?w-i*sw:i*sw,Y=v=>top+(.92-(v-lo)/(hi-lo||1)*.85)*(h-top-bot);
+   let o=`<svg width="${w}" height="${h}" aria-hidden="true"><line class="ax" x1="0" x2="${w}" y1="${h-bot}" y2="${h-bot}"/>`;o+=`<text class="yl" x="${rtl?w:0}" y="12">${EN?'↑ The weights you lift':'↑ המשקלים שאתה מרים'}</text>`;
+   let dt='';W.forEach((d,i)=>{const p=i?W[i-1].h:d.h,a=X(i),b=X(i+1),y=Y(d.h),cx=(a+b)/2;
+    o+=`<path data-i="${i}" class="sg ${d.c||''}" pathLength="1" d="M${a},${Y(p)} L${a},${y} L${b},${y}"/>`;
+    if(!d.c)dt+=`<circle data-i="${i}" class="dt" cx="${b}" cy="${y}" r="4"/>`;
+    if(d.tg)o+=`<text data-i="${i}" class="tg${d.m?' m':''}${d.c?' q':''}" x="${cx}" y="${d.c==='fell'?y+26:y-(d.c?20:14)}">${d.tg}</text>`;
+    if(d.n!=='')o+=`<text class="wn" x="${cx}" y="${h-8}"><tspan class="wl">${EN?'Week ':'שבוע '}</tspan>${d.n}</text>`});
+   lf.innerHTML=o+dt+'</svg>';f()};
+  const f=()=>{const p=still?1:prog(life),n=Math.round(seg(p,.04,.9)*W.length);let head=-1;
+   for(let i=0;i<n;i++)if(!W[i].c)head=i;
+   lf.querySelectorAll('[data-i]').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('in',i<n);e.classList.toggle('head',i===head)});
+   const k=n?W[n-1].k||'go':'go';caps.forEach(c=>c.classList.toggle('on',c.dataset.k===k))};
+  new ResizeObserver(build).observe(lf);
  addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}
 })();
 
