@@ -159,7 +159,7 @@ const ch=[['one',EN?'All in one place':'הכל במקום אחד'],['how',EN?'Up
 const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');
 rail.innerHTML='<div class="fill"></div>'+ch.map((c,i)=>`<i style="top:${i/(ch.length-1)*100}%"></i><b style="top:${i/(ch.length-1)*100}%">${c[1]}</b>`).join('')+'<svg viewBox="14 26 92 74"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg>';
 const tl=document.createElement('div');tl.className='topline';tl.setAttribute('aria-hidden','true');tl.innerHTML='<i></i>';
-document.body.append(rail,tl);
+document.body.append(rail,tl);const hd=document.querySelector('.hd');if(hd)hd.appendChild(tl);
 const dots=[...rail.querySelectorAll('i')],labs=[...rail.querySelectorAll('b')];
 const f=()=>{const y=scrollY+innerHeight*.5,tops=ch.map(c=>c[0].offsetTop),end=tops.at(-1)+ch.at(-1)[0].offsetHeight;
  let u=0;for(let i=0;i<ch.length;i++){const a=tops[i],b=i<ch.length-1?tops[i+1]:end;if(y>=a)u=i+Math.min(1,(y-a)/(b-a))*(i<ch.length-1?1:0)}
