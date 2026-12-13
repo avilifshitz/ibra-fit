@@ -188,9 +188,10 @@ html.still .hx>*{animation:none}@media (prefers-reduced-motion:reduce){.hx>*{ani
  <h2 class="big rv">שלוש מדרגות.<br><em>ואתה יכול להגיע עד למעלה.</em></h2>
  <p class="sub rv">בֶּן חַיִל פתוח לכולם, וזה כבר גוף שרואים. אִישׁ חַיִל וגִּבּוֹר חַיִל נפתחים ב-Pro.</p>
  <div class="stair" id="stair">
-  <div class="st s1"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M39.2,10 L56.5,10 L56.5,92 Z M80.8,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">בֶּן חַיִל</div><p>הכתפיים רחבות מהמותן, ורואים את זה.</p></div><div class="blk"></div></div>
-  <div class="st s2"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M23.6,10 L56.5,10 L56.5,92 Z M96.4,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">אִישׁ חַיִל</div><p>חזק, רזה, ומוכן לכל משימה.</p></div><div class="blk"></div></div>
-  <div class="st s3 top"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M8,10 L56.5,10 L56.5,92 Z M112,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">גִּבּוֹר חַיִל</div><p>קרוב לשיא שגוף טבעי מגיע אליו.</p></div><div class="blk"></div></div>
+  <div class="st s1"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M39.2,10 L56.5,10 L56.5,92 Z M80.8,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">בֶּן חַיִל</div><p>הכתפיים רחבות מהמותן, ורואים את זה.</p><div class="md"><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>הגוף</div></div><div class="blk"></div></div>
+  <div class="st s2"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M23.6,10 L56.5,10 L56.5,92 Z M96.4,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">אִישׁ חַיִל</div><p>חזק, רזה, ומוכן לכל משימה.</p><div class="md"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>הגוף ושתי מידות</div></div><div class="blk"></div></div>
+  <div class="st s3 top"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M8,10 L56.5,10 L56.5,92 Z M112,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">גִּבּוֹר חַיִל</div><p>קרוב לשיא שגוף טבעי מגיע אליו.</p><div class="md"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>הגוף וחמש המידות</div></div><div class="blk"></div></div>
+  <p class="midot">את המידות קונים במעשים: <b>התמדה</b>&nbsp;· <b>חריצות</b>&nbsp;· <b>זריזות</b>&nbsp;· <b>אחריות</b>&nbsp;· <b>גבורה</b>.</p>
   <div class="pr free" id="price"><b>בלי Pro</b><span>0 ₪</span></div>
   <div class="pr pr-pro"><b>Pro</b><span>49.90 ₪ לחודש, או 249.90 ₪ לשנה</span></div>
  </div>
@@ -604,6 +605,14 @@ html.still .lf .sg,html.still .lf .dt,html.still .lf .tg{transition:none}
 .pod-cap{grid-column:1/-1;margin:0;border-top:1px solid #2a2a30;padding-top:12px;color:var(--muted);font-size:14px;text-align:center}
 html.still .pd{transform:none}@media (prefers-reduced-motion:reduce){.pd{transform:none}}
 @media (max-width:820px){.stair{grid-template-columns:.85fr 1fr 1.3fr}.st.s1{--dh:72px}.st.s2{--dh:92px}.st.s3{--dh:112px}.st .hd2 svg{margin-top:14px}.hd{background:rgba(10,10,12,.94)}.pod{margin-top:40px}.pd{height:96px}.pc span{font-size:13px}.pc b{font-size:18px}}
+</style>
+<style>
+/* virtues: what each rank asks beyond the body */
+.md{order:2;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:700;color:#DCDCE0}
+.pips{display:inline-flex;gap:4px}.pips i{width:7px;height:7px;border-radius:50%;background:#3a3a42}.pips i.on{background:#DCDCE0}.st.top .pips i.on{background:var(--lime)}
+.st.top .md{color:var(--lime)}
+.midot{grid-column:1/-1;margin:0 0 22px;color:var(--muted);font-size:16px;text-wrap:balance}.midot b{color:#DCDCE0;font-weight:800}
+@media (max-width:820px){.md{font-size:12px;gap:5px;flex-direction:column;align-items:flex-start}.midot{font-size:14px}}
 </style>
 </body>
 </html>
