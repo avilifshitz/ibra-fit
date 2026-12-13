@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
+<!--aw-head--><script>try{if(sessionStorage.getItem("ibraIntro"))document.documentElement.classList.add("seen")}catch(e){}</script><!--/aw-head-->
 <meta charset="utf-8">
 <meta name="google-site-verification" content="PW52k96oiuXk1eaCMTkn0vkbySbK5Ns661-tL2KOM64">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,41 +29,121 @@
 <meta name="theme-color" content="#0A0A0C">
 <link rel="preload" href="/assets/heebo.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* ריענון תמיד מתחיל בהירו */history.scrollRestoration='manual';var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search)</script>
-<link rel="stylesheet" href="/style.css?v=2612021300">
+<link rel="stylesheet" href="/style.css?v=2612021300" media="print" onload="this.media='all'">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"MobileApplication","@id":"https://ibra.fit/#app","name":"IBRA","alternateName":["איברה","IBRA — גבר. מלשון גִּבּוֹר."],"dateModified":"2026-11-27","url":"https://ibra.fit/","operatingSystem":"iOS 17 ומעלה · Android בקרוב","applicationCategory":"HealthApplication","inLanguage":"he","description":"אפליקציית אימונים שבונה תוכנית לציוד שלך, מריצה אותה ומקדמת אותה כל שבוע. מי שרוצה מחבר את ה-AI שלו (ChatGPT, Claude או Gemini) כמאמן. האימון בלי חשבון. מתאמנים גם בצוות עם החברים.","author":{"@id":"https://ibra.fit/#org"},"offers":[{"@type":"Offer","name":"IBRA","price":"0","priceCurrency":"ILS","description":"תוכנית, אימון, סגירת שבוע ומדידה, בלי תשלום ובלי AI."},{"@type":"Offer","name":"Pro שנתי","price":"249.90","priceCurrency":"ILS","description":"המאמן (ChatGPT, Claude או Gemini), ניתוח התמונות, אחוז שומן, יציבה וגרפים. צ׳אט ה-AI נפרד."},{"@type":"Offer","name":"Pro חודשי","price":"49.90","priceCurrency":"ILS","description":"כמו השנתי, בתשלום חודשי."}]},
  {"@type":"Organization","@id":"https://ibra.fit/#org","name":"IBRA","alternateName":"איברה","url":"https://ibra.fit/","email":"support@ibra.fit","founder":{"@type":"Person","name":"א.י. ליפשיץ"},"address":{"@type":"PostalAddress","addressCountry":"IL"}}
 ]}
 </script>
+<!--aw-head--><style>
+/* 1 · opening: the two halves meet once, then the page */
+#intro{position:fixed;inset:0;z-index:60;background:#0A0A0C;display:grid;place-items:center;animation:inOut .5s cubic-bezier(.4,0,.2,1) .55s both;pointer-events:none}
+#intro svg{width:min(28vw,150px);overflow:visible;fill:#E8FF3C;filter:drop-shadow(0 0 28px rgba(232,255,60,.45))}
+#intro .r{animation:hr .55s cubic-bezier(.2,.8,.2,1) both}#intro .l{animation:hl .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hr{from{transform:translateX(34px);opacity:0}}@keyframes hl{from{transform:translateX(-34px);opacity:0}}
+@keyframes inOut{to{opacity:0;visibility:hidden}}
+html.seen #intro,html.still #intro{display:none}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+/* hero lines rise right after it, transform only (paint is never delayed) */
+.hx>*{animation:hx .9s cubic-bezier(.2,.7,.2,1) both}.hx>:nth-child(1){animation-delay:.75s}.hx>:nth-child(2){animation-delay:.82s}.hx>:nth-child(3){animation-delay:.95s}.hx>:nth-child(4){animation-delay:1.05s}
+.hs{animation:hx 1s cubic-bezier(.2,.7,.2,1) .9s both}html.still .hs{animation:none}@media (prefers-reduced-motion:reduce){.hs{animation:none}}
+html.seen .hx>*,html.seen .hs{animation-delay:0s}@keyframes hx{from{transform:translateY(26px)}}
+html.still .hx>*{animation:none}@media (prefers-reduced-motion:reduce){.hx>*{animation:none}}
+/* 2 · the thread: one delta walks the whole story */
+.rail{position:fixed;inset-inline-end:28px;top:50%;transform:translateY(-50%);z-index:8;height:min(52vh,440px);width:120px;opacity:0;transition:opacity .4s;pointer-events:none}
+.rail.on{opacity:1}
+.rail::before{content:"";position:absolute;inset-inline-end:6px;top:0;bottom:0;width:1px;background:#2a2a30}
+.rail .fill{position:absolute;inset-inline-end:6px;top:0;width:1px;height:var(--y,0);background:#E8FF3C}
+.rail i{position:absolute;inset-inline-end:3px;width:7px;height:7px;border-radius:50%;background:#2a2a30;transform:translateY(-50%);transition:background .3s}
+.rail i.on{background:#E8FF3C}
+.rail b{position:absolute;inset-inline-end:22px;transform:translateY(-50%);font-size:13px;font-weight:700;color:#6a6a72;white-space:nowrap;transition:color .3s}.rail b.cur{color:#fff}
+.rail svg{position:absolute;inset-inline-end:-2px;width:18px;top:var(--y,0);transform:translateY(-50%);fill:#E8FF3C;filter:drop-shadow(0 0 8px rgba(232,255,60,.6))}
+.topline{position:fixed;top:64px;inset-inline:0;height:2px;z-index:8;display:none}.topline i{display:block;height:100%;width:var(--p,0);background:#E8FF3C;box-shadow:0 0 10px rgba(232,255,60,.6)}
+@media (max-width:1100px){.rail{display:none}.topline{display:block}}
+/* 3 · the season: every week is a V */
+.wk2 svg.bar{display:block;width:100%;height:var(--h);overflow:visible;background:none;border:0;box-shadow:none}
+.wk2 svg.bar path{fill:#DCDCE0;transition:fill .3s}
+.wk2.head svg.bar path{fill:#E8FF3C}.wk2.head svg.bar{filter:drop-shadow(0 0 18px rgba(232,255,60,.45))}
+.wk2.fell svg.bar path,.wk2.next svg.bar path{fill:none;stroke:#6a6a72;stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.wk2.next svg.bar path{stroke:#3a3a42}
+.wk2.fell svg.bar,.wk2.next svg.bar{border:0}
+.wk2.head svg.bar{background:none;box-shadow:none}.wk2.off svg.bar{display:none}.wk2.off.in::after{opacity:1}.wk2.off::after{opacity:0;transition:opacity .3s;content:"";display:block;height:0;border-top:2px dashed #3a3a42;margin-top:12px}
+.rail b{opacity:0;transition:opacity .3s,color .3s}.rail b.cur{opacity:1}
+</style>
+<style>@font-face{font-family:"Heebo";src:url("/assets/heebo.woff2") format("woff2");font-weight:100 900;font-display:swap}</style>
+<!--/aw-head-->
 </head>
-<body class="aw"><a class="skip" href="#main">דלג לתוכן</a>
+<body class="aw"><div id="intro" aria-hidden="true"><svg viewBox="14 26 92 74"><path class="r" d="M14,26 L56.5,26 L56.5,100 L51,100 Z"/><path class="l" d="M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg></div><a class="skip" href="#main">דלג לתוכן</a>
 <header class="hd"><div class="aw-in"><a class="aw-brand" href="/" aria-label="IBRA"><svg viewBox="14 26 92 74" aria-hidden="true"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><span>IBR<b>A</b></span></a><nav aria-label="ראשי"><a href="#how">איך זה עובד</a><a href="#rank">הדרגות</a><a href="#crew">הצוות</a><a href="#price">מחיר</a></nav><a class="aw-dl" href="#get">להורדה</a></div></header>
 
 <main id="main">
 <section id="hero"><div class="aw-in">
- <div class="rv">
+ <div class="hx">
   <p class="aw-eb">גבר. מלשון גִּבּוֹר.</p>
   <h1 class="big">בחר את הגוף<br>שאתה רוצה.<br><em>IBRA תבנה<br><span style="white-space:nowrap">את הדרך אליו.</span></em></h1>
   <p class="sub">אתה מתאמן בבית, כחצי שעה ביום, בלי חדר כושר ובלי מאמן. את כל השאר היא עושה בשבילך.</p>
   <div class="cta"><span class="badges"><a class="badge" href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=home-hero"><img src="/assets/appstore-he.svg" width="162" height="56" alt="הורד ב-App Store"></a><a class="badge play" href="/android" data-ct="home-hero"><img src="/assets/googleplay-he.png" width="188" height="56" alt="להורדה ב-Google Play"></a></span></div>
  </div>
- <div class="aw-stage rv" id="stage">
+ <div class="aw-stage hs" id="stage">
   <div class="dz" aria-hidden="true"><svg viewBox="14 26 92 74" style="--i:0;fill:#9aaa22"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:1;fill:#909f20"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:2;fill:#87951e"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:3;fill:#7d8a1c"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:4;fill:#73801a"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:5;fill:#6a7518"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:6;fill:#606a16"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:7;fill:#566014"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:8;fill:#4c5512"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:9;fill:#434a10"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:10;fill:#39400e"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:11;fill:#2f350c"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:12;fill:#262b0a"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg><svg viewBox="14 26 92 74" style="--i:13;fill:#1c2008"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg></div>
   <div class="aw-ph tilt"><video src="/assets/hero-loop-v6.mp4" poster="/assets/hero-poster-v6.webp" width="600" height="1300" autoplay muted loop playsinline preload="metadata" aria-label="IBRA בפעולה: מסך היום, סט מתח ומנוחה"></video></div>
   
  </div>
 </div></section>
 
-<section class="scr" id="stuck"><div class="aw-in">
- <h2 class="big rv">חדר כושר לוקח לך שעתיים ביום.<br><em>אצלנו זה חצי שעה, בלי לנסוע.</em></h2>
- <p class="sub rv">נסיעה, חניה, תור למכשיר, מקלחת, ועוד מאמן אישי שעולה 400 ₪ בחודש ויותר. על כל זה אפשר לוותר. מתאמנים איפה שנוח לך, עם מה שכבר יש לך.</p>
- <div class="tr" id="cmp">
-  <div class="tc"><h3>חדר כושר</h3><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk" cx="50" cy="50" r="40"/><circle class="sg" cx="50" cy="50" r="40" stroke="#3a3a42" style="--d:41.53;--o:0.00;--t:0.00s"/><circle class="sg" cx="50" cy="50" r="40" stroke="#2f2f36" style="--d:18.91;--o:-42.73;--t:0.30s"/><circle class="sg" cx="50" cy="50" r="40" stroke="#44444c" style="--d:21.42;--o:-62.83;--t:0.60s"/><circle class="sg" cx="50" cy="50" r="40" stroke="#ffffff" style="--d:99.33;--o:-85.45;--t:0.90s"/><circle class="sg" cx="50" cy="50" r="40" stroke="#36363d" style="--d:21.42;--o:-185.98;--t:1.20s"/><circle class="sg" cx="50" cy="50" r="40" stroke="#3a3a42" style="--d:41.53;--o:-208.60;--t:1.50s"/></svg><div class="c"><b>2:00</b><span>מהיום שלך</span></div></div><div class="leg"><span><i style="background:#3a3a42"></i>נסיעה</span><span><i style="background:#2f2f36"></i>חניה ולוקר</span><span><i style="background:#44444c"></i>תור למכשיר</span><span class=w><i style="background:#ffffff"></i>האימון עצמו</span><span><i style="background:#36363d"></i>מקלחת</span><span><i style="background:#3a3a42"></i>חזרה</span></div></div>
-  <div class="tc"><h3>IBRA</h3><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk" cx="50" cy="50" r="40"/><circle class="sg" cx="50" cy="50" r="40" stroke="#E8FF3C" style="--d:61.63;--o:0.00;--t:2.00s"/></svg><div class="c"><b>0:30</b><span>כולה אימון</span></div></div><div class="leg"><span class="w"><i style="background:#E8FF3C"></i>האימון עצמו</span></div></div>
- </div>
- <p class="pay rv">שעה וחצי <em>חוזרת אליך.</em> בכל אימון.</p></div></section>
 
+
+<section id="one" aria-label="הכל במקום אחד"><div class="sc-st"><div class="aw-in one-grid">
+ <div class="one-txt">
+  <h2 class="big one-h on" data-a="0">אימון. אוכל.<br>שינה. מדידות.</h2>
+  <h2 class="big one-h" data-a="1">עד היום, כל אחד מהם<br>היה במקום אחר.</h2>
+  <h2 class="big one-h" data-a="2">ב-IBRA, הכל<br><em>במקום אחד.</em></h2>
+  <p class="sub one-sub">אימון, אוכל, שינה ומדידות בתוכנית אחת. בסוף כל שבוע היא מתעדכנת לפי מה שעשית בכולם.</p>
+ </div>
+ <svg class="one-svg" viewBox="0 0 1000 1000" role="img" aria-label="אימון, אוכל, שינה ומדידות מתחברים לסמל של IBRA">
+  <defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter></defs>
+  <g class="strands" fill="none" stroke-linecap="round">
+   <path class="sd" d="M880 150 C 760 330, 640 300, 560 470"/>
+   <path class="sd" d="M120 150 C 240 330, 360 300, 440 470"/>
+   <path class="sd" d="M880 860 C 760 700, 640 720, 560 600"/>
+   <path class="sd" d="M120 860 C 240 700, 360 720, 440 600"/>
+  </g>
+  <g class="pls"><circle class="pl" r="7" style="offset-path:path('M880 150 C 760 330, 640 300, 560 470');animation-delay:0.0s"/><circle class="pl" r="7" style="offset-path:path('M120 150 C 240 330, 360 300, 440 470');animation-delay:0.35s"/><circle class="pl" r="7" style="offset-path:path('M880 860 C 760 700, 640 720, 560 600');animation-delay:0.7s"/><circle class="pl" r="7" style="offset-path:path('M120 860 C 240 700, 360 720, 440 600');animation-delay:1.0499999999999998s"/></g><g class="nodes">
+   <g class="nd" transform="translate(880 150)"><circle r="9"/><text class="nl" x="-26" y="-6" text-anchor="start">האימון</text><text class="nv" x="-26" y="30" text-anchor="start">4×8 · 60 ק״ג</text></g>
+   <g class="nd" transform="translate(120 150)"><circle r="9"/><text class="nl" x="26" y="-6" text-anchor="end">האוכל</text><text class="nv" x="26" y="30" text-anchor="end">180 ג׳ חלבון</text></g>
+   <g class="nd" transform="translate(880 860)"><circle r="9"/><text class="nl" x="-26" y="10" text-anchor="start">השינה</text><text class="nv" x="-26" y="46" text-anchor="start">7:20 שעות</text></g>
+   <g class="nd" transform="translate(120 860)"><circle r="9"/><text class="nl" x="26" y="10" text-anchor="end">המדידות</text><text class="nv" x="26" y="46" text-anchor="end">מותן 84 ס״מ</text></g>
+  </g>
+  <g class="core" transform="translate(500 535)">
+   <circle class="halo" r="150" filter="url(#gl)"/>
+   <g transform="scale(2.6) translate(-60 -63)">
+    <path class="dl dl-r" d="M14,26 L56.5,26 L56.5,100 L51,100 Z"/>
+    <path class="dl dl-l" d="M63.5,26 L106,26 L69,100 L63.5,100 Z"/>
+   </g>
+  </g>
+ </svg>
+</div></div></section>
+<section class="scr" id="how"><div class="aw-in">
+ <h2 class="big rv">ככה נראה שבוע עם IBRA.</h2>
+ <div class="grid">
+  <div class="aw-steps">
+   <div class="aw-st on" data-i="0"><span class="aw-k" aria-hidden="true">01</span><h3>בבוקר היא אומרת לך<br>מה עושים היום.</h3><p>יש לך מוט ודמבלס? או רק מתח ומקבילים בגינה? היא בונה את התוכנית לציוד שיש לך, וכל סט כבר כתוב מראש.</p><img loading="lazy" decoding="async" class="mob aw-ph" src="/assets/today-v4.webp" alt=""></div>
+   <div class="aw-st" data-i="1"><span class="aw-k" aria-hidden="true">02</span><h3>פעם בשבוע אתה מודד,<br>והיא רואה מה השתנה.</h3><p>לא רק כמה הרמת. כתפיים, מותן, משקל ויציבה, ככה רואים מה באמת קורה לגוף.</p><img loading="lazy" decoding="async" class="mob aw-ph" src="/assets/body-v3.webp" alt=""></div>
+   <div class="aw-st" data-i="2"><span class="aw-k" aria-hidden="true">03</span><h3>בסוף השבוע<br>היא מעלה לך את הרף.</h3><p>בפעם הקודמת עשית 7 מתח? השבוע מנסים 8. היא מוסיפה משקל, חזרה או סט, לפי מה שעשית בפועל.</p><img loading="lazy" decoding="async" class="mob aw-ph" src="/assets/g-close-v3.webp" alt=""></div>
+  </div>
+  <div class="sticky"><div class="aw-ph"><img loading="lazy" decoding="async" class="on" src="/assets/today-v4.webp" alt=""><img loading="lazy" decoding="async" src="/assets/body-v3.webp" alt=""><img loading="lazy" decoding="async" src="/assets/g-close-v3.webp" alt=""></div></div>
+ </div>
+</div></section>
+<section id="life" aria-label="פספסת שבוע"><div class="sc-st"><div class="aw-in">
+ <h2 class="big">פספסת שבוע?<br><em>ממשיכים.</em></h2>
+ <p class="sub">רוב התוכניות נגמרות בשבוע הראשון שמפספסים. ב-IBRA סוגרים את השבוע, עושים אותו שוב, וממשיכים להתקדם.</p>
+ <p class="lf-ph"><b>Cut</b> חיטוב. השלב הראשון בדרך שלך, 12 שבועות.</p>
+ <div class="lf" id="lf" role="img" aria-label="12 שבועות של תוכנית: שבוע 4 נפל ונסגר וחזר על עצמו, אחרי חופשה חוזרים ב-85, 90 ו-95 אחוז, והרף ממשיך לעלות"></div>
+ <p class="lf-cap" aria-hidden="true"><span data-k="go">כל שבוע נסגר, והמשקלים עולים.</span><span data-k="fell">שבוע 4 נפל. סוגרים אותו בכל זאת, ועושים אותו שוב.</span><span data-k="off">חולה או בחופשה? האימונים נעצרים, והתוכנית מחכה לך.</span><span data-k="ramp">חוזרים בהדרגה: קצת פחות משקל בשבועות הראשונים.</span><span data-k="end">שבוע 12. החיטוב נגמר, והשלב הבא כבר בתוכנית.</span></p>
+</div></div></section>
+
+<section id="calm" aria-label="מעבר"><div class="aw-in"><p class="calm big" data-fill>ואיך זה נראה<br>על גוף אמיתי?</p></div></section>
 <section class="scr" id="proof"><div class="pin"><div class="aw-in">
  <div class="pt">
   <h2 class="big">לא נבטיח לך כלום.<br>זה מה שקרה לי בשבעה שבועות.</h2>
@@ -81,34 +162,13 @@
  <div class="bodyv"><canvas id="body3d" data-src="/assets/sil-front.webp" width="600" height="760" aria-label="הגוף של אבי בתלת-ממד, נבנה מהצללית שלו"></canvas>
   <div class="tag ts"><i></i><span>כתפיים</span><b id="tS">+0 ס״מ</b></div>
   <div class="tag tw"><i></i><span>מותן</span><b id="tW">−0 ס״מ</b></div>
-  <div class="tag tf"><i></i><span>חיטוב</span><b id="tF">−0% שומן</b></div>
-  <p class="hint"><span class="gh"></span>שבוע 0 &nbsp;·&nbsp; גרור כדי לסובב</p></div>
+  
+  </div>
 </div></div></section>
 
-<section class="scr" id="how"><div class="aw-in">
- <h2 class="big rv">ככה נראה שבוע עם IBRA.</h2>
- <div class="grid">
-  <div class="aw-steps">
-   <div class="aw-st on" data-i="0"><span class="aw-k" aria-hidden="true">01</span><h3>בבוקר היא אומרת לך<br>מה עושים היום.</h3><p>יש לך מוט ודמבלס? או רק מתח ומקבילים בגינה? היא בונה את התוכנית לציוד שיש לך, וכל סט כבר כתוב מראש.</p><img class="mob aw-ph" src="/assets/today-v4.webp" alt=""></div>
-   <div class="aw-st" data-i="1"><span class="aw-k" aria-hidden="true">02</span><h3>פעם בשבוע אתה מודד,<br>והיא רואה מה השתנה.</h3><p>לא רק כמה הרמת. כתפיים, מותן, משקל ויציבה, ככה רואים מה באמת קורה לגוף.</p><img class="mob aw-ph" src="/assets/body-v3.webp" alt=""></div>
-   <div class="aw-st" data-i="2"><span class="aw-k" aria-hidden="true">03</span><h3>בסוף השבוע<br>היא מעלה לך את הרף.</h3><p>בפעם הקודמת עשית 7 מתח? השבוע מנסים 8. היא מוסיפה משקל, חזרה או סט, לפי מה שעשית בפועל.</p><img class="mob aw-ph" src="/assets/g-close-v3.webp" alt=""></div>
-  </div>
-  <div class="sticky"><div class="aw-ph"><img class="on" src="/assets/today-v4.webp" alt=""><img src="/assets/body-v3.webp" alt=""><img src="/assets/g-close-v3.webp" alt=""></div></div>
- </div>
-</div></section>
 
-<section class="scr" id="day"><div class="aw-in">
- <h2 class="big rv">מאמן אמיתי לא מסתכל<br>רק על המשקולות.</h2>
- <p class="sub rv">האימון הוא חצי שעה מתוך היום. IBRA רואה גם מה אכלת, כמה הלכת, איך ישנת ואיך אתה עומד, כי כל אלה בונים את הגוף לא פחות מהסטים.</p>
- <div class="day rv" id="day2"><div class="aw-axis">
-  <div class="slot"><div class="ic"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 15.5H18M6.5 15.5C6.5 9 15.5 9 15.5 15.5M11 3V5.5M4.8 6.2L6.3 8M17.2 6.2L15.7 8"/></svg></div><time>06:30</time><b>שגרת בוקר</b><p>חמש דקות של יציבה ותנועה, עוד לפני הקפה.</p></div>
-  <div class="slot"><div class="ic"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8v6M6 6v10M16 6v10M19 8v6M6 11h10"/></svg></div><time>07:00</time><b>האימון</b><p>משקולות או קליסטניקס, וכל סט נספר.</p></div>
-  <div class="slot"><div class="ic"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 3v4.5M6.5 3v4.5M9 3v4.5M4 7.5h5M6.5 7.5V19M15.2 19V3l2.8 3.5l-2.8 4"/></svg></div><time>13:00</time><b>הארוחות</b><p>מה לאכול ובאיזו כמות, לפי היעד שלך.</p></div>
-  <div class="slot"><div class="ic"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M12.8 3.7L5.5 11L12.8 18.3M18.3 3.7L11 11L18.3 18.3"/></svg></div><time>18:00</time><b>הליכה</b><p>אירובי בקצב הנכון, גם מהשעון.</p></div>
-  <div class="slot"><div class="ic"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5v14M2 15h18v4M20 15v-3.5H9V15M4 11.5h3v2H4z"/></svg></div><time>23:00</time><b>שינה</b><p>הלילה נכנס לחשבון, כי שם הגוף נבנה.</p></div>
- </div>
- <div class="week"><span class="aw-k">ופעם בשבוע:</span><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2.5 10a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M7.4 10a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M15.5 10v6.5h5"/></svg> מדידות</span><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h4l2-3h4l2 3h4v11H3zM8 12.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg> תמונות</span><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M19 19H4l10-14M15 19Q15.2 13 10.4 10M8.6 12.6l1.8-2.6l2.8 1.4"/></svg> גמישות</span><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3h16M5 6h12M4 17h14M2 20h18M7 6v11M11 6v11M15 6v11"/></svg> יציבה</span></div></div>
-</div></section>
+
+
 
 <section class="scr" id="skills"><div class="aw-in">
  <h2 class="big rv">אין לך משקולות?<br><em>אתה לא צריך אותן.</em></h2>
@@ -126,15 +186,15 @@
 
 <section class="scr" id="rank"><div class="aw-in">
  <h2 class="big rv">שלוש מדרגות.<br><em>ואתה יכול להגיע עד למעלה.</em></h2>
- <p class="sub rv">בחינם תגיע עד בֶּן חַיִל, וזה כבר גוף שרואים. כדי להגיע לאִישׁ חַיִל ולגִּבּוֹר חַיִל צריך את Pro, שבו ה-AI שלך מדייק לך את התוכנית כל שבוע ומביא אותך לשם מהר יותר.</p>
+ <p class="sub rv">בֶּן חַיִל פתוח לכולם, וזה כבר גוף שרואים. אִישׁ חַיִל וגִּבּוֹר חַיִל נפתחים ב-Pro.</p>
  <div class="stair" id="stair">
   <div class="st s1"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M39.2,10 L56.5,10 L56.5,92 Z M80.8,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">בֶּן חַיִל</div><p>הכתפיים רחבות מהמותן, ורואים את זה.</p></div><div class="blk"></div></div>
   <div class="st s2"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M23.6,10 L56.5,10 L56.5,92 Z M96.4,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">אִישׁ חַיִל</div><p>חזק, רזה, ומוכן לכל משימה.</p></div><div class="blk"></div></div>
   <div class="st s3 top"><div class="hd2"><svg viewBox="0 0 120 100"><path d="M8,10 L56.5,10 L56.5,92 Z M112,10 L63.5,10 L63.5,92 Z"/></svg><div class="nm">גִּבּוֹר חַיִל</div><p>קרוב לשיא שגוף טבעי מגיע אליו.</p></div><div class="blk"></div></div>
-  <div class="pr free" id="price"><b>בחינם</b><span>0 ₪</span></div>
+  <div class="pr free" id="price"><b>בלי Pro</b><span>0 ₪</span></div>
   <div class="pr pr-pro"><b>Pro</b><span>49.90 ₪ לחודש, או 249.90 ₪ לשנה</span></div>
  </div>
- <p class="aw-fine">לפי ההערכה שלנו, ב-Pro מגיעים ליעד בערך 30% מהר יותר.</p>
+ 
  <div class="pq"><details><summary>צריך AI?</summary><p>לא. התוכנית, האימונים וסגירת השבוע עובדים בלי AI. ה-AI נכנס רק ב-Pro.</p></details><details><summary>אין לי הרבה ציוד?</summary><p>התוכנית נבנית לציוד שיש לך. אפשר לנסות יום לדוגמה בלי להירשם.</p></details><details><summary>כמה זמן זה לוקח?</summary><p>אימון של כחצי שעה, בבית.</p></details></div>
 </div></section>
 
@@ -143,12 +203,12 @@
   <h2 class="big"><span style="white-space:nowrap">לבד קשה להתמיד.</span><br><em style="white-space:nowrap">עם החברים זה תחרות.</em></h2>
   <p class="sub">תקים צוות עם החברים. כל אחד מתאמן אצלו בבית, וכולם רואים מי התקדם החודש ומי עלה דרגה.</p>
  </div>
- <div class="duo rv"><div class="aw-ph"><img src="/assets/crew-tab-v3.webp" alt=""></div><div class="aw-ph"><img src="/assets/crew-month-v3.webp" alt=""></div></div>
+ <div class="duo rv"><div class="aw-ph"><img loading="lazy" decoding="async" src="/assets/crew-tab-v3.webp" alt=""></div><div class="aw-ph"><img loading="lazy" decoding="async" src="/assets/crew-month-v3.webp" alt=""></div></div>
 </div></section>
 
 <section id="get"><div class="aw-in">
- <h2 class="big rv">גבר.<br><em>מלשון גִּבּוֹר.</em></h2>
-  <div class="cta rv"><span class="badges"><a class="badge" href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=home-close"><img src="/assets/appstore-he.svg" width="162" height="56" alt="הורד ב-App Store"></a><a class="badge play" href="/android" data-ct="home-close"><img src="/assets/googleplay-he.png" width="188" height="56" alt="להורדה ב-Google Play"></a></span></div>
+ <h2 class="big gib">גבר. מלשון<br><em data-fill>גִּבּוֹר.</em></h2>
+  <div class="cta rv"><span class="badges"><a class="badge" href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=home-close"><img loading="lazy" decoding="async" src="/assets/appstore-he.svg" width="162" height="56" alt="הורד ב-App Store"></a><a class="badge play" href="/android" data-ct="home-close"><img loading="lazy" decoding="async" src="/assets/googleplay-he.png" width="188" height="56" alt="להורדה ב-Google Play"></a></span></div>
 </div></section>
 </main>
 <footer>
@@ -412,96 +472,79 @@ html[dir=ltr] .ring svg{transform:rotate(-90deg)}
 
 #stuck .pay{text-wrap:balance}
 </style>
-<script>
 
-const still=document.documentElement.classList.contains('still')||/ibraStill.?1/.test(JSON.stringify(localStorage))||matchMedia('(prefers-reduced-motion:reduce)').matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll('.rv,#cmp').forEach(el=>still?el.classList.add('on'):io.observe(el));
-// count-up
-const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const b=e.target,to=+b.dataset.to,d=String(to).includes('.')?1:0,t0=performance.now();
- const f=t=>{const p=Math.min(1,(t-t0)/1200),v=(to*(1-Math.pow(1-p,3))).toFixed(d);b.textContent=(b.dataset.pre||'')+v+(b.dataset.suf||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
-if(!still)document.querySelectorAll('[data-to]').forEach(b=>nio.observe(b));
-// sticky phone
-const imgs=document.querySelectorAll('.sticky img'),sts=document.querySelectorAll('.aw-steps .aw-st');
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;sts.forEach(s=>s.classList.toggle('on',s===e.target));imgs.forEach((m,k)=>m.classList.toggle('on',k===i))}),{rootMargin:'-48% 0px -48% 0px'});
-sts.forEach(s=>sio.observe(s));
-</script>
-<script>
-(()=>{
-const still=document.documentElement.classList.contains('still')||/ibraStill.?1/.test(JSON.stringify(localStorage))||matchMedia('(prefers-reduced-motion:reduce)').matches;
-const fine=matchMedia('(pointer:fine)').matches;
-/* hero: phone + delta follow the pointer */
-const stage=document.getElementById('stage');
-if(stage&&fine&&!still)addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
- stage.style.setProperty('--ry',(-8-x*14)+'deg');stage.style.setProperty('--rx',(4+y*8)+'deg');
- stage.style.setProperty('--dy',(24-x*30)+'deg');stage.style.setProperty('--dx',(-10+y*14)+'deg')},{passive:true});
 
-/* the body builds: rings sampled from Avi's real silhouette */
-const cv=document.getElementById('body3d');
-if(cv){const ctx=cv.getContext('2d'),img=new Image();const go=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go.disconnect();img.src=cv.dataset.src}},{rootMargin:'800px 0px'});go.observe(cv);
- const pin=document.querySelector('#proof .pin'),wk=document.getElementById('wk'),
-  nums=[...document.querySelectorAll('#proof [data-v]')],tS=document.getElementById('tS'),tW=document.getElementById('tW'),
-  tagS=document.querySelector('.tag.ts'),tagW=document.querySelector('.tag.tw'),tagF=document.querySelector('.tag.tf'),tF=document.getElementById('tF');
- let rings=[],W=450,H=600,top=0,bot=H,shY=0,waY=0,hiY=0,drag=0,yaw=0,t=still?1:0;
- img.onload=()=>{const o=document.createElement('canvas');o.width=W=img.naturalWidth;o.height=H=img.naturalHeight;const c=o.getContext('2d');c.drawImage(img,0,0);
-  const d=c.getImageData(0,0,W,H).data,on=(x,y)=>{const i=(y*W+x)*4;return d[i]+d[i+1]+d[i+2]>3*42};
-  let rows=[];for(let y=0;y<H;y+=9){let segs=[],a=-1;for(let x=0;x<W;x++){const v=on(x,y);if(v&&a<0)a=x;if(!v&&a>=0){if(x-a>3)segs.push([a,x-1]);a=-1}}if(a>=0)segs.push([a,W-1]);if(segs.length)rows.push([y,segs])}
-  top=rows[0][0];bot=rows[rows.length-1][0];const fh=bot-top;
-  // fixed anatomical fractions of the figure (head-top to feet): shoulders .2, waist .58
-  const near=f=>rows.reduce((m,[y])=>Math.abs(y-(top+fh*f))<Math.abs(m-(top+fh*f))?y:m,top);shY=near(.265);waY=near(.58);hiY=near(.68);
-  rings=rows.flatMap(([y,s])=>{const wmax=Math.max(...s.map(([a,b])=>b-a));return s.map(([a,b])=>({y,c:(a+b)/2,h:(b-a)/2,torso:b-a===wmax}))});draw()};
- // honest growth: +5.5cm on ~120cm shoulders = +4.6%, −4cm on ~85cm waist = −4.7% (cut −2.7% + waist −2%)
- const scaleAt=(y,tt=t,torso=true)=>{const cut=-.027*Math.min(1,Math.max(0,(y-shY)/(H*.08))),sh=Math.exp(-(((y-shY)/(H*.07))**2))*.046,wa=torso?Math.exp(-(((y-waY)/(H*.06))**2))*-.02:0;return 1+tt*(sh+wa+cut)};
- function draw(){if(!rings.length)return;const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
-  if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
-  const Wc=cv.width,Hc=cv.height,sc=Math.min(Wc/(W*.9),Hc/((bot-top)*1.08)),cx=Wc/2,cy=Hc/2,mid=(top+bot)/2;
-  ctx.clearRect(0,0,Wc,Hc);const ang=Math.max(-.7,Math.min(.7,yaw+(still?-.12:-.6+t*.48))),ca=Math.cos(ang),sa=Math.sin(ang);
-  const paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()];// back,front,backLime,frontLime
-  let sY=0,wY=0,hY=0;
-  for(const g of rings){const s=scaleAt(g.y,t,g.torso),lime=Math.abs(g.y-shY)<H*.045&&t>.02,n=Math.max(10,Math.round(g.h/2.2));let prev=null;
-   for(let k=0;k<=n;k++){const th=k/n*Math.PI*2,X=(g.c-W/2+g.h*Math.cos(th))*s,Z=g.h*.62*Math.sin(th)*s,x2=X*ca-Z*sa,z2=X*sa+Z*ca,f=1400/(1400-z2*sc),
-     px=cx+x2*sc*f,py=cy+(g.y-mid)*sc*f,cur=[px,py,z2>=0];
-    if(prev){const p=paths[(lime?2:0)+(cur[2]&&prev[2]?1:0)];p.moveTo(prev[0],prev[1]);p.lineTo(px,py)}prev=cur}
-   if(g.y===shY)sY=cy+(g.y-mid)*sc;if(g.y===waY)wY=cy+(g.y-mid)*sc;if(g.y===hiY)hY=cy+(g.y-mid)*sc}
-  ctx.lineWidth=1.25*dpr;
-  ctx.strokeStyle='rgba(167,173,182,.10)';ctx.stroke(paths[0]);ctx.strokeStyle='rgba(232,255,60,.14)';ctx.stroke(paths[2]);
-  ctx.strokeStyle=`rgba(220,222,228,${.55+.3*t})`;ctx.stroke(paths[1]);ctx.strokeStyle=`rgba(232,255,60,${.35+.6*t})`;ctx.stroke(paths[3]);
-  // week 0 as a dashed ghost edge, week now as the body: the gap is the real change
-  if(t>.03){const P=(xi,y,s)=>{const X=(xi-W/2)*s,x2=X*ca,z2=X*sa,f=1400/(1400-z2*sc);return[cx+x2*sc*f,cy+(y-mid)*sc*f]};
-   const rowsE={};for(const g of rings){const e=rowsE[g.y]||(rowsE[g.y]=[1e9,-1e9]);e[0]=Math.min(e[0],g.c-g.h);e[1]=Math.max(e[1],g.c+g.h)}
-   const ys=Object.keys(rowsE).map(Number).sort((a,b)=>a-b);ctx.save();ctx.setLineDash([3*dpr,4*dpr]);ctx.lineWidth=1*dpr;ctx.strokeStyle=`rgba(255,255,255,${.5*Math.min(1,t*4)})`;
-   for(const side of[0,1]){ctx.beginPath();ys.forEach((y,i)=>{const[px,py]=P(rowsE[y][side],y,1);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke()}
-   ctx.restore();for(const yy of[shY,waY,hiY]){const tg=yy!==shY&&rings.find(g=>g.y===yy&&g.torso),e=tg?[tg.c-tg.h,tg.c+tg.h]:rowsE[yy];if(!e)continue;const T=10*dpr;ctx.lineCap='butt';
-    for(const side of[0,1]){const a=P(e[side],yy,1),b=P(e[side],yy,scaleAt(yy)),out=side?1:-1;
-     // tape from the body edge outward, a grey tick at week 0 and a lime tick now
-     ctx.lineWidth=1*dpr;ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]+out*26*dpr,b[1]);ctx.stroke();
-     ctx.lineWidth=2*dpr;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(a[0],a[1]-T);ctx.lineTo(a[0],a[1]+T);ctx.stroke();
-     ctx.strokeStyle='#E8FF3C';ctx.beginPath();ctx.moveTo(b[0],b[1]-T);ctx.lineTo(b[0],b[1]+T);ctx.stroke()}}}
-  if(tagS){tagS.style.top=sY/dpr+'px';tagW.style.top=wY/dpr+'px'}if(tagF)tagF.style.top=hY/dpr+'px'}
- function frame(){if(!pin)return;const r=pin.getBoundingClientRect(),span=r.height-innerHeight;t=still?1:Math.min(1,Math.max(0,-r.top/(span*.85)));
-  const e=1-Math.pow(1-t,2);wk.textContent=Math.round(t*7);
-  nums.forEach(b=>{const v=+b.dataset.v,d=String(v).includes('.')?1:0;b.textContent=(b.dataset.pre||'')+(v*e).toFixed(d)+(b.dataset.suf||'')});
-  tS.textContent='+'+(5.5*e).toFixed(1)+' ס״מ';tW.textContent='−'+(4*e).toFixed(1).replace(/\.0$/,'')+' ס״מ';if(tF)tF.textContent='−'+Math.round(3*e)+'% שומן';draw()}
- let qd=0;const q=()=>{if(qd||!rings.length)return;const r=pin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;qd=1;requestAnimationFrame(()=>{qd=0;frame()})};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
- let x0=null,y0=0;cv.parentNode.addEventListener('pointerdown',e=>{x0=e.clientX;y0=yaw});addEventListener('pointerup',()=>x0=null);
- addEventListener('pointermove',e=>{if(x0===null)return;yaw=y0+(e.clientX-x0)/180;requestAnimationFrame(draw)},{passive:true});
- img.addEventListener('load',frame)}
-
-/* the staircase rises with scroll */
-const st=document.getElementById('stair');
-if(st&&!still){const f=()=>{const r=st.getBoundingClientRect();st.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.55))).toFixed(3))};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}
-})();
-(()=>{const d=document.getElementById('day2');if(!d)return;const still=document.documentElement.classList.contains('still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
- const sl=[...d.querySelectorAll('.slot')],n=sl.length;
- const f=()=>{const r=d.getBoundingClientRect(),p=still?1:Math.min(1,Math.max(0,(innerHeight*.7-r.top)/(r.height+innerHeight*.15)));d.style.setProperty('--p',p.toFixed(3));
-  const i=Math.min(n-1,Math.floor(p*(n-1)+.5));sl.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)})};
- addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
-(()=>{const hd=document.querySelector('.hd');if(!hd)return;const links=[...hd.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
- const f=()=>{hd.classList.toggle('sm',scrollY>40);let cur=-1,best=-1e9;secs.forEach((s,i)=>{const t=s.getBoundingClientRect().top;if(t<innerHeight*.4&&t>best){best=t;cur=i}});links.forEach((a,i)=>a.classList.toggle('cur',i===cur))};
- addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
-
-</script>
 <script src="/site.js?v=2612021400" defer></script>
-<script>addEventListener("load",()=>setTimeout(()=>{const b=document.createElement("script");b.src="https://static.cloudflareinsights.com/beacon.min.js";b.dataset.cfBeacon='{"token": "fe5b6108d110456cb948bc678babeaf3"}';document.body.appendChild(b)},2500))</script>
+
+<style>
+/* ===== pinned scenes ===== */
+#one{height:320vh;position:relative}#life{height:300vh;position:relative}
+.sc-st{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center;overflow:hidden}
+.one-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.one-txt{position:relative;min-height:420px}
+.one-h{position:absolute;inset-inline:0;top:0;opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);font-size:clamp(44px,6vw,96px)}
+.one-h.on{opacity:1;transform:none}
+.one-sub{position:absolute;inset-inline:0;top:230px;opacity:0;transition:opacity .6s}.one-sub.on{opacity:1}
+.one-svg{width:100%;max-height:calc(100vh - 140px);overflow:visible}
+.sd{stroke:#3a3a42;stroke-width:3;stroke-dasharray:var(--L);stroke-dashoffset:calc(var(--L) * (1 - var(--d,0)))}
+.sd.in{stroke:#DCDCE0}
+.nd circle{fill:#2a2a30;stroke:#6a6a72;stroke-width:2;transition:fill .4s,stroke .4s}.nd.in circle{fill:#fff;stroke:#fff}
+.nl{font:900 italic 40px Heebo,sans-serif;fill:#fff;direction:rtl}html[dir=ltr] .nl,html[dir=ltr] .nv{direction:ltr}html[dir=ltr] .nd text[text-anchor=start]{text-anchor:end}html[dir=ltr] .nd text[text-anchor=end]{text-anchor:start}.nv{font:500 26px Heebo,sans-serif;fill:#9A9AA2;direction:rtl}
+.dl{fill:#E8FF3C;opacity:var(--o,0)}
+.dl-r{transform:translateX(calc(var(--s,1) * 40px))}.dl-l{transform:translateX(calc(var(--s,1) * -40px))}
+.pl{fill:#E8FF3C;opacity:0;offset-distance:0%}.one-svg.done .pl{animation:pl 2.2s cubic-bezier(.5,0,.8,1) infinite}@keyframes pl{0%{offset-distance:0%;opacity:0}15%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}.one-svg.done .sd{stroke:rgba(232,255,60,.45)}.sd{transition:stroke .6s}
+.halo{fill:#E8FF3C;opacity:calc(var(--o,0) * .22)}
+/* the season */
+#life .aw-in{display:flex;flex-direction:column}
+.lf{display:flex;align-items:flex-end;gap:clamp(4px,.9vw,14px);height:min(38vh,340px);margin-top:20px;padding-top:56px;position:relative}
+.wk2{flex:1;position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.wk2 .bar{height:var(--h);border-radius:8px 8px 3px 3px;background:#DCDCE0;transform-origin:bottom;transform:scaleY(0);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
+.wk2.in .bar{transform:scaleY(1)}.wk2.head .bar{background:#E8FF3C;box-shadow:0 0 40px rgba(232,255,60,.35)}
+.wk2.fell .bar{background:none;border:2px dashed #55555d}
+.wk2.off .bar{background:none;height:14px;border-top:2px dashed #3a3a42;border-radius:0}
+.wk2 .n small{font-size:inherit}.wk2 .n{position:absolute;top:100%;inset-inline:0;text-align:center;font-size:14px;color:#9A9AA2;margin-top:10px;white-space:nowrap;font-weight:700}
+.wk2 .tg{position:absolute;bottom:calc(var(--h) + 10px);inset-inline:-20px;text-align:center;font-size:15px;font-weight:800;color:#fff;opacity:0;transition:opacity .3s;white-space:nowrap}
+.wk2.off .tg{bottom:26px;inset-inline:-40px}.wk2.in .tg{opacity:1}.wk2 .tg.m{color:#9A9AA2;font-weight:700}@media (max-width:820px){.wk2 .tg.m{display:none}}
+.wk2.next .bar{background:none;border:1.5px dashed #3a3a42}.wk2.next:nth-last-child(2){opacity:.6}.wk2.next:last-child{opacity:.3}
+.lf-ph{margin:44px 0 0;color:#9A9AA2;font-size:16px}.lf-ph b{color:#fff;font-style:italic;font-weight:900;margin-inline-end:8px}
+.lf-cap{position:relative;height:40px;margin:56px 0 0;font-size:clamp(19px,1.7vw,24px);font-weight:700}
+.lf-cap span{position:absolute;inset-inline:0;opacity:0;transition:opacity .4s}.lf-cap span.on{opacity:1}
+/* better · faster · cheaper */
+.bfc{margin:0 0 72px;border-top:1px solid var(--line)}
+.bfc div{display:grid;grid-template-columns:1fr minmax(0,420px);align-items:baseline;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.bfc b{font-weight:900;font-style:italic;font-size:clamp(40px,5.4vw,84px);line-height:1;letter-spacing:-.02em}
+.bfc span{color:var(--ink2);font-size:clamp(17px,1.4vw,20px)}
+@media (max-width:820px){
+ #one{height:300vh}
+ .one-grid{grid-template-columns:1fr;gap:8px}
+ .one-txt{min-height:230px}.one-h{font-size:clamp(38px,11vw,56px)}.one-sub{top:122px;font-size:16px}
+ .one-svg{max-height:52vh}.nl{font-size:58px}.nv{font-size:38px}
+ .lf{height:30vh;margin-top:28px}.wk2 .n{font-size:12px}.wk2 .n small{display:none}.wk2 .tg{font-size:11px;inset-inline:-4px}.wk2 .tg.m{display:none}
+ .lf-cap{height:64px;margin-top:44px}
+ .bfc div{grid-template-columns:1fr;gap:6px;padding:20px 0}
+}
+html.still #one,html.still #life{height:auto}html.still .sc-st{position:static;height:auto;padding:96px 0}
+</style>
+
+
+
+<style>
+#calm{min-height:90vh;display:grid;align-items:center;padding:12vh 0}
+.calm{text-align:center;font-size:clamp(44px,7vw,112px);margin:0}
+[data-fill]{background:linear-gradient(to left,#fff calc(var(--f,0)*100%),#2a2a30 calc(var(--f,0)*100% + .01%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.gib{font-size:clamp(34px,4vw,56px);line-height:1}
+.gib em{display:inline-block;font-size:clamp(96px,19vw,300px);line-height:1.05;padding:0 .06em .08em;background:linear-gradient(to left,#E8FF3C calc(var(--f,0)*100%),#2a2a30 calc(var(--f,0)*100% + .01%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 calc(var(--f,0)*40px) rgba(232,255,60,.25))}
+html.still [data-fill],html.still .gib em{--f:1}@media (prefers-reduced-motion:reduce){[data-fill],.gib em{--f:1}}
+.badge img{transition:transform .2s cubic-bezier(.2,.7,.2,1),filter .2s}.badge:hover img{transform:translateY(-2px);filter:brightness(1.12)}.badge:focus-visible{outline:2px solid #E8FF3C;outline-offset:4px;border-radius:10px}
+#get .cta,#get .badges{justify-content:center}.hd nav a{transition:color .2s}.hd nav a:hover{color:#fff}
+</style>
+
+<script src="/home.js" defer></script>
+<style>
+/* phone: the season is the picture, the caption under it explains; the long sub waits */
+@media (max-width:820px){.wk2.off .tg{inset-inline:-10px;font-size:11px}#life .sub{display:none}#life .lf{height:42vh;margin-top:16px}.lf-ph{margin-top:20px;font-size:15px}#life .big{font-size:clamp(40px,12vw,58px)}.lf-cap{margin-top:40px;font-size:19px}}
+/* tablet: the body page gets two real columns instead of a squeezed heading */
+@media (min-width:760px) and (max-width:1000px){#proof .pin>.aw-in{grid-template-columns:1fr 1fr;gap:28px}#proof .big{font-size:40px}#proof .nums{grid-template-columns:repeat(3,1fr)}.tag{flex-direction:column;align-items:flex-start;gap:0;font-size:12px}.tag i{display:none}.tag b{font-size:18px}}
+</style>
 </body>
 </html>
