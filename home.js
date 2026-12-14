@@ -174,7 +174,7 @@ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventL
 
 (()=>{const still=document.documentElement.classList.contains('still')||matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)return;
 const els=[...document.querySelectorAll('[data-fill]')];
-const f=()=>els.forEach(e=>{const r=e.getBoundingClientRect(),v=(innerHeight*.9-r.top)/(innerHeight*.55);e.style.setProperty('--f',Math.min(1,Math.max(0,v)).toFixed(3))});
+const f=()=>els.forEach(e=>{const r=e.getBoundingClientRect(),H=innerHeight,end=Math.max(H*.35,r.top+document.documentElement.scrollHeight-H-scrollY),v=end>=H*.9?1:(H*.9-r.top)/(H*.9-end);e.style.setProperty('--f',Math.min(1,Math.max(0,v)).toFixed(3))});
 addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
 
 }
