@@ -155,7 +155,7 @@ const still=document.documentElement.classList.contains('still')||matchMedia('(p
 try{sessionStorage.setItem('ibraIntro','1')}catch(e){}
 const it=document.getElementById('intro');if(it)setTimeout(()=>it.remove(),1200);
 /* the thread */
-const ch=[['one',EN?'All in one place':'הכל במקום אחד'],['how',EN?'Updates every week':'מתעדכן כל שבוע'],['life',EN?'Missed? Keep going':'פספסת? ממשיכים'],['proof',EN?'The result':'התוצאה'],['rank',EN?'Three ranks':'שלוש דרגות'],['crew',EN?'With friends':'עם החברים']].map(([id,t])=>[document.getElementById(id),t]).filter(c=>c[0]);
+const ch=[['one',EN?'All in one place':'הכל במקום אחד'],['how',EN?'Updates every week':'מתעדכן כל שבוע'],['life',EN?'Missed? Keep going':'פספסת? ממשיכים'],['proof',EN?'The result':'התוצאה'],['crew',EN?'With friends':'עם החברים'],['rank',EN?'Three ranks':'שלוש דרגות']].map(([id,t])=>[document.getElementById(id),t]).filter(c=>c[0]);
 const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');
 rail.innerHTML='<div class="fill"></div>'+ch.map((c,i)=>`<i style="top:${i/(ch.length-1)*100}%"></i><b style="top:${i/(ch.length-1)*100}%">${c[1]}</b>`).join('')+'<svg viewBox="14 26 92 74"><path d="M14,26 L56.5,26 L56.5,100 L51,100 Z M63.5,26 L106,26 L69,100 L63.5,100 Z"/></svg>';
 const tl=document.createElement('div');tl.className='topline';tl.setAttribute('aria-hidden','true');tl.innerHTML='<i></i>';
