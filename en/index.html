@@ -546,7 +546,7 @@ html.still #one,html.still #life{height:auto}html.still .sc-st{position:static;h
 .calm{text-align:center;font-size:clamp(44px,7vw,112px);margin:0}
 [data-fill]{background:linear-gradient(to left,#fff calc(var(--f,0)*100%),#2a2a30 calc(var(--f,0)*100% + .01%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .gib{font-size:clamp(34px,4vw,56px);line-height:1}
-.gib em{display:inline-block;font-size:clamp(96px,12vw,180px);line-height:1.05;padding:0 .06em .08em;background:linear-gradient(to left,#E8FF3C calc(var(--f,0)*100%),#2a2a30 calc(var(--f,0)*100% + .01%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 calc(var(--f,0)*40px) rgba(232,255,60,.25))}
+.gib em{display:inline-block;font-size:clamp(96px,12vw,180px);line-height:1.05;padding:.3em .36em .38em;margin:-.3em -.3em -.3em;background:linear-gradient(to left,#E8FF3C calc(var(--f,0)*100%),#2a2a30 calc(var(--f,0)*100% + .01%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 calc(var(--f,0)*40px) rgba(232,255,60,.25))}
 html.still [data-fill],html.still .gib em{--f:1}@media (prefers-reduced-motion:reduce){[data-fill],.gib em{--f:1}}
 .badge img{transition:transform .2s cubic-bezier(.2,.7,.2,1),filter .2s}.badge:hover img{transform:translateY(-2px);filter:brightness(1.12)}.badge:focus-visible{outline:2px solid #E8FF3C;outline-offset:4px;border-radius:10px}
 #get .cta,#get .badges{justify-content:center}.hd nav a{transition:color .2s}.hd nav a:hover{color:#fff}
@@ -596,7 +596,7 @@ html.still .lf .sg,html.still .lf .dt,html.still .lf .tg{transition:none}
 .st .hd2{display:flex;flex-direction:column;padding-bottom:22px}
 .st .hd2 svg{order:3;max-width:100%;margin-top:22px;height:var(--dh);width:auto;fill:#DCDCE0;fill-opacity:clamp(0,calc((var(--p) - var(--t))*7),1);stroke:#55555d;stroke-width:1.4px;vector-effect:non-scaling-stroke;filter:none;transition:fill-opacity .2s}
 .st.s1{--dh:clamp(96px,8vw,120px);--t:.3}.st.s2{--dh:clamp(140px,12vw,180px);--t:.5}.st.s3{--dh:clamp(184px,16vw,240px);--t:.7}
-.st.top .hd2 svg{fill:var(--lime);stroke:var(--lime);filter:drop-shadow(0 0 calc(var(--p)*34px) rgba(232,255,60,.4))}
+.st.top .hd2 svg{fill:var(--lime);stroke:var(--lime);filter:drop-shadow(0 0 calc(var(--p)*34px) rgba(232,255,60,.4));overflow:visible;padding:40px 20px;margin:-26px -20px -40px;box-sizing:content-box}
 /* crew: the month podium, drawn the way the app draws it */
 .pod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;width:min(100%,560px);margin-inline:auto}
 .pc{text-align:center;min-width:0;padding-bottom:14px}.pc.c{padding-bottom:30px}
