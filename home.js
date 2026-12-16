@@ -79,7 +79,7 @@ if(cv){const ctx=cv.getContext('2d'),img=new Image();const go=new IntersectionOb
  function frame(){if(!pin)return;const r=pin.getBoundingClientRect(),span=r.height-innerHeight;t=still?1:Math.min(1,Math.max(0,-r.top/(span*.85)));
   const e=1-Math.pow(1-t,2);wk.textContent=Math.round(t*7);
   nums.forEach(b=>{const v=+b.dataset.v,d=String(v).includes('.')?1:0;b.textContent=(b.dataset.pre||'')+(v*e).toFixed(d)+(b.dataset.suf||'')});
-  tS.textContent=EN?'+'+(2.2*e).toFixed(1)+' in':'+'+(5.5*e).toFixed(1)+' ס״מ';tW.textContent=EN?'−'+(1.6*e).toFixed(1)+' in':'−'+(4*e).toFixed(1).replace(/\.0$/,'')+' ס״מ';if(tF)tF.textContent='−'+Math.round(3*e)+'% שומן';draw()}
+  tS.textContent=EN?'+'+(2.2*e).toFixed(1)+' in':'\u2066+'+(5.5*e).toFixed(1)+'\u2069 ס״מ';tW.textContent=EN?'−'+(1.6*e).toFixed(1)+' in':'\u2066−'+(4*e).toFixed(1).replace(/\.0$/,'')+'\u2069 ס״מ';if(tF)tF.textContent='−'+Math.round(3*e)+'% שומן';draw()}
  let qd=0;const q=()=>{if(qd||!rings.length)return;const r=pin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;qd=1;requestAnimationFrame(()=>{qd=0;frame()})};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
  let x0=null,y0=0;cv.parentNode.addEventListener('pointerdown',e=>{x0=e.clientX;y0=yaw});addEventListener('pointerup',()=>x0=null);
  addEventListener('pointermove',e=>{if(x0===null)return;yaw=y0+(e.clientX-x0)/180;requestAnimationFrame(draw)},{passive:true});
