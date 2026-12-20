@@ -183,4 +183,8 @@ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
   document.querySelectorAll('.aw-dl,.badge').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();qd.showModal();qd.querySelector('.x').focus()}));
   qd.querySelector('.x').addEventListener('click',()=>qd.close());
   qd.addEventListener('click',e=>{if(e.target===qd)qd.close()})}}
+// 20.12 — דרך אחת להוריד בכל רגע: "להורדה" בסרגל נעלם כשתגי החנות על המסך.
+{const dl=document.querySelector('.hd .aw-dl'),on=new Set();
+ if(dl&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));dl.classList.toggle('away',on.size>0)});
+  document.querySelectorAll('.cta').forEach(c=>io.observe(c))}else dl&&dl.classList.remove('away')}
 }
