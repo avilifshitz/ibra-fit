@@ -177,4 +177,10 @@ const els=[...document.querySelectorAll('[data-fill]')];
 const f=()=>els.forEach(e=>{const r=e.getBoundingClientRect(),H=innerHeight,end=Math.max(H*.35,r.top-(document.documentElement.scrollHeight-H-scrollY)),v=end>=H*.9?1:(H*.9-r.top)/(H*.9-end);e.style.setProperty('--f',Math.min(1,Math.max(0,v)).toFixed(3))});
 addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
 
+// 20.12 — במחשב: "להורדה" וכפתורי החנויות ⇒ QR. בטלפון/מגע ⇒ הקישור כמו שהוא.
+{const qd=document.getElementById('qd');
+ if(qd&&qd.showModal&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches){
+  document.querySelectorAll('.aw-dl,.badge').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();qd.showModal();qd.querySelector('.x').focus()}));
+  qd.querySelector('.x').addEventListener('click',()=>qd.close());
+  qd.addEventListener('click',e=>{if(e.target===qd)qd.close()})}}
 }
