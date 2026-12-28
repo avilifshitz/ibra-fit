@@ -4,7 +4,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=2612021300"><title>הצטרפות לצוות · IBRA</title>
+<link rel="stylesheet" href="/style.css?v=2612272310"><title>הצטרפות לצוות · IBRA</title>
 <style>
 .join{text-align:center;padding-top:12vh}
 .join .by{opacity:.7;font-size:19px;margin:0 0 10px}
@@ -25,7 +25,7 @@
 <a class="open" id="android" hidden href="/android" data-ct="share-crew">הורד מ-<bdi>Google Play</bdi> ←</a>
 <div id="desk" hidden>
   <p class="hint" id="dh">פתח את הקישור הזה בטלפון</p>
-  <div class="badges"><a href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=share-crew"><img src="/assets/appstore-he.svg" width="116" height="40" alt="הורד ב-App Store"></a><a href="/android" data-ct="share-crew"><img src="/assets/googleplay-he.png" width="134" height="40" alt="להורדה ב-Google Play"></a></div>
+  <div class="badges"><a href="https://apps.apple.com/il/app/ibra/id6794155896?pt=129169431&ct=share-crew"><img src="/assets/appstore-he.svg" width="116" height="40" alt="הורד ב-App Store"></a><a id="gp" href="/android" data-ct="share-crew"><img src="/assets/googleplay-he.png" width="134" height="40" alt="להורדה ב-Google Play"></a></div>
 </div>
 <p class="hint" id="h" hidden></p>
 <a class="dl" id="open" href="ibra://join">כבר מותקן אצלך? פתח ←</a>
@@ -40,11 +40,11 @@
   var he=/^he\b/i.test(navigator.language||''), ua=navigator.userAgent;
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
   var T=he?{by:' מזמין אותך לצוות',none:'הוזמנת לצוות',t:n?n+'.':'הצוות מחכה.',
-      ih:'ההזמנה נשמרת אצלך. אחרי ההתקנה תדביק אותה באפליקציה בהקשה אחת.',ah:'ההזמנה עוברת איתך לאפליקציה. אין מה להקליד.',code:'הקוד: '}
+      ih:'ההזמנה נשמרת אצלך. אחרי ההתקנה תדביק אותה באפליקציה בהקשה אחת.',ah:'ההזמנה עוברת איתך לאפליקציה. אין מה להקליד.',code:'הקוד: ',soon:'IBRA לאנדרואיד: בקרוב ←'}
     :{by:' is inviting you to a squad',none:'You’re invited to a squad',t:n?n+'.':'The squad is waiting.',
       s:'In a squad everyone trains at home, toward the body they want to build. Every week you see who moved forward.',
       i:'Get it on the App Store →',a:'Get it on Google Play →',ih:'Your invite is saved. After installing, paste it into the app with one tap.',
-      ah:'Your invite travels with you into the app. Nothing to type.',dh:'Open this link on your phone',open:'Already installed? Open →',code:'Code: '};
+      ah:'Your invite travels with you into the app. Nothing to type.',dh:'Open this link on your phone',open:'Already installed? Open →',code:'Code: ',soon:'IBRA for Android: soon →'};
   if(!he){var d=document.documentElement;d.lang='en';d.dir='ltr';document.title='Join a squad · IBRA';
     $('s').textContent=T.s;$('ios').textContent=T.i;$('android').textContent=T.a;$('dh').textContent=T.dh;$('open').textContent=T.open;}
   if(by){var b=document.createElement('bdi');b.textContent=by;$('by').textContent=T.by;$('by').prepend(b);}else $('by').textContent=T.none;
@@ -56,11 +56,14 @@
   document.querySelectorAll('a[href^="https://play.google.com"]').forEach(function(a){
     if(!c)return;var u=new URL(a.href),r=u.searchParams.get('referrer')||'';
     u.searchParams.set('referrer',(r?r+'&':'')+'c='+c+(by?'&by='+encodeURIComponent(by):'')+(n?'&n='+encodeURIComponent(n):''));a.href=u.toString();});
+  var play=/^https:\/\/play\.google\.com/.test($('android').href);
   if(ios){var b=$('ios');b.hidden=false;$('h').textContent=T.ih;$('h').hidden=false;
     b.addEventListener('click',function(e){e.preventDefault();var go=function(){location.href=b.href};
       try{navigator.clipboard.writeText(location.href).then(go,go)}catch(_){go()}});}
-  else if(and){$('android').hidden=false;$('h').textContent=T.ah;$('h').hidden=false;}
+  else if(and){$('android').hidden=false;if(play){$('h').textContent=T.ah;$('h').hidden=false;}else $('android').textContent=T.soon;}
   else $('desk').hidden=false;
+  // עד שהאפליקציה בחנות של גוגל אין תג שלה
+  if(!play)$('gp').hidden=true;
 })();
 </script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fe5b6108d110456cb948bc678babeaf3"}'></script>
 </body></html>

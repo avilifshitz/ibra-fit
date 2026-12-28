@@ -1365,7 +1365,10 @@ bdi[dir="ltr"]{white-space:nowrap}
 .hero .hv{justify-self:center}
 @media (min-width:721px){html[dir=rtl] #train .trainrow .seeshot{display:none}}
 /* תג Play בלי שוליים פנימיים; תג אפל עם ~2.2% שוליים. מיישרים לגובה הנראה של אפל (53.5 מתוך 56) */
-.badge.play img{transform:scale(.955)}
+.soon{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:18px;font-size:16px;font-weight:700;color:inherit;text-underline-offset:4px}.badges .soon{margin-inline-start:6px}
+.close .badge,.close .soon{vertical-align:middle}.text .close .soon{margin-top:24px}.site .close .soon{margin-top:32px}
+@media (min-width:900px){.site .close .soon{margin-top:44px}}
+#get .note,.close .note{margin-inline:auto}#get .note{margin-top:18px;text-align:center}
 
 /* נגישות: "עצור תנועה" מחיל את כללי reduced-motion */
 html.still.js .pair .front,html.still.js .pair .back,html.still.js .step .shot,html.still.js .seeshot .shot{transform:none}
